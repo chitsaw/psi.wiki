@@ -314,4 +314,9 @@ Since a reference to a `Shared<T>` instance should always be disposed to ensure 
 
 The `TRACKLEAKS` conditional complation flag, which is defined by default on debug builds in the `Microsoft.Psi` project, enables tracing of `Shared<T>` object lifetimes for debugging purposes. When `TRACKLEAKS` is enabled, a stack trace is saved during the creation of a `Shared<T>` instance, and if it is not properly disposed of but instead is garbage collected, a debug message will be printed to the debug trace output when it is finalized.
 
-The `TRACKLEAKS` flag also enables tracing in message recycling pools to ensure that messages are being recycled properly. If messages are never recycled back to the pool from which they were allocated, this will cause a debug trace message to be printed.
+The `TRACKLEAKS` flag also enables tracing in message recycling pools to ensure that messages are being recycled properly. If messages are never recycled back to the pool from which they were allocated, this will cause a debug trace message to be printed, similar to the below.
+
+```bash
+This component is not recycling messages MyComponent. Constructor stack trace below:
+...
+```

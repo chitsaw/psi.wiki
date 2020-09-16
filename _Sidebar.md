@@ -21,12 +21,16 @@
 * [[Stream Generators]]
 * [[Parallel Operator]]
 * [[Intervals]]
+* [[Psi Studio]]
 
 **[[Other Topics]]**
 * [[Remoting]]
 * [Bridging to Other Ecosystems](Bridging-to-Other-Ecosystems)
     * [Bridging to ROS](ROS-Integration)
     * [Bridging to Python](Python-Interop-Walkthrough)
+* [Debugging and Diagnostics](Debugging-and-Diagnostics)
+    * [Pipeline Diagnostics](Diagnostics)
+    * [Performance Counters](PerformanceCounters)
 * [[Shared Objects]]
 * [[Datasets]]
 * [[Event Sources]]
