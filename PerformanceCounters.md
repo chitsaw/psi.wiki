@@ -1,5 +1,3 @@
-# Performance Counters
-
 On Windows, performance counters can be used to gather metrics similar to the diagnostics system, to be viewed in the Windows Performance Monitor (`perfmon`) tool.
 
 The following counters are available on `Emitters`:
