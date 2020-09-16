@@ -1,5 +1,3 @@
-# Diagnostics
-
 Here we discuss tools and techniques for diagnosing behavior in a \\psi pipeline. We will be covering collecting and visualizing pipeline diagnostics information.
 
 ## Diagnostics Visualization
@@ -100,7 +98,7 @@ The ability to quickly see such statistics across the whole graph is extremely u
 
 ### Example
 
-As an example of using the diagnostics system to pinpoint issues in an application, let's again use the [Azure Kinect Sample](https://github.com/microsoft/psi-samples/tree/main/Samples/AzureKinectSample). As we walk through this sample we see that a [series of `Joins` and `Pairs` are used to fuse the sensor streams and a final `Do` is used to process the results](https://github.com/microsoft/psi-samples/blob/main/Samples/AzureKinectSample/Program.cs#L65-L70). Initially the code looked like this.
+As an example of using the diagnostics system to pinpoint issues in an application, let's again use the [Azure Kinect Sample](https://github.com/microsoft/psi-samples/tree/main/Samples/AzureKinectSample). As we walk through this sample we see that a [series of `Joins` and `Pairs` are used to fuse the sensor streams and a final `Do` is used to process the results](https://github.com/microsoft/psi-samples/blob/main/Samples/AzureKinectSample/Program.cs#L65-L70). Suppose the code had been written as:
 
 ```csharp
 azureKinect.ColorImage.Resize(widthOutput, heightOutput)
@@ -111,7 +109,7 @@ azureKinect.ColorImage.Resize(widthOutput, heightOutput)
     .Do(message => ...);
 ```
 
-However, this code does not behave as we expect it to. We observe that the `Do(...)` (Processor) is not receiving any messages. This can clearly be seen in the diagnostics throughput heatmap. The final `Join` (+) at the bottom is receiving messages from the previous `Join` (+) and from the `Imu` stream, but no fused messages are coming out.
+In this case, the behavior would not be what we expect. We observe that the `Do(...)` (Processor) is not receiving any messages. This can clearly be seen in the diagnostics throughput heatmap. The final `Join` (+) at the bottom is receiving messages from the previous `Join` (+) and from the `Imu` stream, but no fused messages are coming out.
 
 ![Diagnostics ](DiagnosticsRestrictiveJoin.png)
 
