@@ -1,4 +1,4 @@
-The following are changes that have been made in [the Github repository](https://github.com/microsoft/psi) since the last release. These changes are _not_ yet reflected in the currently published NuGet packages.
+The following are changes that have been made in [the Github repository](https://github.com/microsoft/psi) since the [last release](Release-Notes). These changes are _not_ yet reflected in the currently published NuGet packages.
 
 * [Bug fix for correctly handling Nullable<T> in Expand Members](https://github.com/microsoft/psi/commit/81bb9c17161c311ec2cc7ac418c707fe2202a1e9)
 * [Encoded image bugfix -- entire underlying `MemoryStream` buffer being serialized/persisted](https://github.com/microsoft/psi/commit/23b6cc2579bb0ea9523702282c97468abfb5bbb9)
