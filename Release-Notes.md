@@ -1,5 +1,3 @@
-## Changes Since Last Release
-
 For changes in the Github repository since the last release [see here](Changes-Since-Last-Release).
 
 ## __2020/08/31: Beta-release, version 0.13.38.2__
