@@ -59,6 +59,7 @@
 
 **Project Management**
 * [[Roadmap]]
+* [[Changes Since Last Release]]
 * [[Release Notes]]
 * [Current Issues](https://github.com/Microsoft/psi/issues)
 * [[License and Disclaimer]]
