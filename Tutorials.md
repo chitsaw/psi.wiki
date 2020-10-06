@@ -12,3 +12,5 @@ The table below contains the list of available tutorials. If you are new to Plat
 | [Stream Generators](Stream-Generators) | Explains stream generators and timers. |
 | [Parallel Operator](Parallel-Operator) | Explains `Parallel`, an operator that enables vector-based parallel computation and dynamic pipelines. |
 | [Intervals](Intervals) | Explains the `Interval` data type and how to work with absolute and relative time intervals. |
+| [Psi Studio](Psi-Studio) | Provides an introduction to Platform for Situated Intelligence Studio. |
+| [Time Interval Annotations](Time-Interval-Annotations) | Explains how to create time interval annotation streams in PsiStudio. |

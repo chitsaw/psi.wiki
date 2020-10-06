@@ -22,6 +22,7 @@
 * [[Parallel Operator]]
 * [[Intervals]]
 * [[Psi Studio]]
+* [[Time Interval Annotations]]
 
 **[[Other Topics]]**
 * [[Remoting]]
