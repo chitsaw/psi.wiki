@@ -1,5 +1,6 @@
 The following are changes that have been made in [the Github repository](https://github.com/microsoft/psi) since the [last release](Release-Notes). These changes are _not_ yet reflected in the currently published NuGet packages.
 
+* [Bug fixes for delay in `RelativeTimeWindow` and truncation in `StreamEnumerable<T>`](https://github.com/microsoft/psi/commit/c3dcbb65628b65d6ea58a825c65d8b9e753e0bd3)
 * [Bug fix where saving annotations in PsiStudio would occasionally crash](https://github.com/microsoft/psi/commit/1167bc6f628aaca7746da127405fd38a2a210b06)
 * [Bug fix for correctly handling Nullable<T> in Expand Members](https://github.com/microsoft/psi/commit/81bb9c17161c311ec2cc7ac418c707fe2202a1e9)
 * [Encoded image bugfix -- entire underlying `MemoryStream` buffer being serialized/persisted](https://github.com/microsoft/psi/commit/23b6cc2579bb0ea9523702282c97468abfb5bbb9)
