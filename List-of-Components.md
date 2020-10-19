@@ -64,3 +64,4 @@ You might also be interested in exploring the repositories below containing comp
 | Repo | Description |
 | :-- | :-- |
 | https://github.com/bsu-slim/psi-components | Components developed by the [SLIM research group](https://coen.boisestate.edu/slim/) at Boise State University. |
+| https://github.com/CMU-TBD/TBD.Psi.Components | Components developed by the [Transportation, Bots, & Disability Lab](tbd.ri.cmu.edu) at the Carnegie Mellon University. |
