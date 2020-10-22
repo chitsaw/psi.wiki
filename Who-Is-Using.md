@@ -6,7 +6,7 @@ Platform for Situated Intelligence has been and is currently used in a number of
 * the [Intelligent Human Perception Lab](https://www.ihp-lab.org), at USC Institute for Creative Technologies.
 * the [Teledia research group](https://www.cs.cmu.edu/~cprose), at Carnegie Mellon University.
 * the [F&M Computational, Affective, Robotic, and Ethical Sciences (F&M CARES) lab](https://fandm-cares.github.io/), at Franklin and Marshall College.
-* the [Transportation, Bots, & Disability Lab](tbd.ri.cmu.edu) at the Carnegie Mellon University.
+* the [Transportation, Bots, & Disability Lab](https://tbd.ri.cmu.edu) at the Carnegie Mellon University.
 
 
 
