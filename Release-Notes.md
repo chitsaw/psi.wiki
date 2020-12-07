@@ -1,5 +1,60 @@
 For changes in the Github repository since the last release [see here](Changes-Since-Last-Release).
 
+## __2020/12/07: Beta-release, version 0.14.35.3__
+
+### __Overview__:
+
+This release includes a new ONNX model runner for ImageNet models, new components for screen and window capture, updates to annotation editing in Psistudio, as well as a number of bug fixes and updates.
+
+### __Changes to Media and Imaging__
+
+* Added VisualCapture component to capture a System.Windows.Media.Visual to a stream of Shared<Image>.
+* Added WindowCapture component to capture a window specified by a window handle (defaulting primary screen) to a stream of Shared<Image>.
+* Decode MJPEG frames in Linux `MediaCapture` component.
+* Bug fix to avoid serializing/persisting entire underlying `MemoryStream` buffer in `EncodedImage`.
+* Fixed bug where `FromImage()` would crash since it doesn't support 8bpp.
+
+### __Changes to Visualization and PsiStudio__
+
+* Multiple updates to annotation editing. Fixed bug where users could not drop selection markers on top of an existing annotation. If a selection marker is to be dropped "close" to an existing annotation edge, PsiStudio now drops the marker exactly on the edge so that a collection of contiguous annotations can be easily created. Users can now directly edit an annotation in place; the text of an unrestricted annotation can be edited directly in the annotation itself, and clicking on a finite annotation opens a context menu where the user can immediately select the required value from a list. The properties of a newly created annotation are now automatically displayed. PsiStudio now displays an informative error message when a user attempts but is unable to place an annotation, for example, if the new annotation would overlap an existing annotation.
+* Cleanly handle mismatched types when deserializing streams of custom types.  Previously, when the current structure of some type T was different to the structure of T in an existing stream, PsiStudio would crash when it attempted to deserialize that stream.  PsiStudio now displays a message indicating how the structure of T has changed and will stop attempting to read from the stream.
+* Fixed bug in context menu where users had the option to display stream latencies in instant visualization panels. Latency plots should only be displayed in timeline panels.
+* When snap-to-stream is enabled, PsiStudio now no longer attempts to snap to messages that are outside the current viewport.
+* Bug fix where adding, removing and re-adding an image visualizer would crash PsiStudio.
+* Bug fix: The current value of an instant visualization object is now cleared when it becomes unbound.  Previously the last value (e.g. image) would continue to be displayed after the stream became unbound.
+* Added visualization adapters for 3D Points, Lines, and Rectangles.
+* Bug fix where saving annotations in PsiStudio would occasionally crash.
+* Fixed bug where clicking on a timeline panel occasionally caused the entire timeline to shift by a large amount.
+* Replay speed can now be reduced to a slower speed than 1.0. Clicking the down button when the speed is 1.0 or less will halve the current playback speed.
+* Workaround for cache misses when visualizing very large stores.  If the required data has not yet been read from disk PsiStudio now explicitly requests it rather than waiting for it to be loaded naturally.
+* The states of the timing buttons in the toolbar are now preserved when switching layouts.
+* Fixed bug where loading layout at startup sometimes crashed.
+* Bug fix for correctly handling Nullable<T> in the Expand Members context menu item for streams.
+* Fixed several layout bugs in the diagnostics visualizer.
+
+### __Changes to Kinect and AzureKinect__
+
+* Added support for Wired Hardware Sync for Azure Kinect Sensors.
+* Changed default `TemporalSmoothing` parameter in `AzureKinectBodyTrackerConfiguration` to 0.
+
+### __Changes to Runtime__
+
+* Bug fix for possible truncation and corruption of values in `StreamEnumerable<T>`.
+* Bug fix for potential delay in `RelativeTimeWindow` stream operator.
+* Removed obsolete `Store` class.
+* The `StreamMetadataBase` class has been moved from the `Microsoft.Psi.Audio` namespace to the `Microsoft.Psi` namespace.
+
+### __Changes to ONNX__
+
+* Added ONNX model runner for a variety of ImageNet models.
+
+### __Other__
+
+* Added QUICKSTART help topic for LINUX.
+* Removed sample projects - These have moved to a separate [Psi Samples repository](https://github.com/microsoft/psi-samples).
+* Moved api docs to DocFX and added DocFX build project.
+* Added `encode` verb to PsiStoreTool to support JPEG encoding of `Shared<Image>`.
+
 ## __2020/08/31: Beta-release, version 0.13.38.2__
 
 ### __Overview__:

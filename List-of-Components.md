@@ -11,6 +11,8 @@ The table below contains the list of \psi components that are available in the c
 | <h3>Sensors</h3> | | | |
 | __AudioCapture__ <br> Microsoft.Psi.Audio | Component that captures and streams audio from an input device such as a microphone |	AnyCPU | Yes |
 | __MediaCapture__ <br> Microsoft.Psi.Media | Component that captures and streams video and audio from a video camera (audio is currently supported only on the Windows version) | X64 | Yes |
+| __WindowCapture__ <br> Microsoft.Psi.Media | Component that captures and streams screen shots of a window specified by a window handle to a stream of `Shared<Image>` (defaults to primary screen) | X64 | No |
+| __VisualCapture__ <br> Microsoft.Psi.Media | Component that captures and streams renderings of a specified `System.Windows.Media.Visual` to a stream of `Shared<Image>` | X64 | No |
 | __RealSenseSensor__ <br> Microsoft.Psi.RealSense |	Component that captures and streams video and depth from an Intel RealSense camera | X64 | No | 
 | __AzureKinectSensor__ <br> Microsoft.Psi.AzureKinect| Component that captures and streams information (video, depth, IMU, tracked bodies etc.) from an Azure Kinect sensor | x64 | Yes | 
 | __AzureKinectBodyTracker__ <br> Microsoft.Psi.AzureKinect | Component that performs body tracking from the depth/IR images captured by the Azure Kinect sensor. | x64 | Yes | 
@@ -34,7 +36,8 @@ The table below contains the list of \psi components that are available in the c
 | <h3>Machine Learning</h3>| | | |
 | __OnnxModelRunner__ <br> Microsoft.Psi.Onnx | Component that runs an ONNX model. | AnyCPU | Yes |
 | __TinyYoloV2OnnxModelRunner__ <br> Microsoft.Psi.Onnx | Component that runs the Tiny Yolo V2 object detection model. | AnyCPU | Yes |
-| <h3>Audio processing</h3> | | | |
+| __ImageNetModelRunner__ <br> Microsoft.Psi.Onnx | Component that runs an ImageNet image classification model. | AnyCPU | Yes |
+ <h3>Audio processing</h3> | | | |
 | __AudioResampler__ <br> Microsoft.Psi.Audio | Component that resamples an audio stream into a different format | AnyCPU | No |
 | __AcousticFeaturesExtractor__ <br> Microsoft.Psi.Audio | Component that extracts acoustic features (e.g. LogEnergy, ZeroCrossing, FFT) from an audio stream | AnyCPU | Yes |
 | <h3>Speech processing</h3> | | | |
