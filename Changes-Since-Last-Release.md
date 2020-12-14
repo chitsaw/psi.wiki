@@ -1,1 +1,3 @@
 The following are changes that have been made in [the Github repository](https://github.com/microsoft/psi) since the [last release](Release-Notes). These changes are _not_ yet reflected in the currently published NuGet packages.
+
+* [Added visualizer for lists of Point3D as a point cloud, with updates to relevant adapters.](https://github.com/microsoft/psi/commit/30fabe07aa159e934b8712bc4484d6824c0ee73c)
