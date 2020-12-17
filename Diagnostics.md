@@ -59,8 +59,8 @@ Selecting an edge (e.g. ColorImage) shows an information panel in the upper left
 * __Processed/Time__: Count of messages processed per unit time (1 second by default).
 * __Dropped Count__: Instantaneous total count of dropped messages.
 * __Dropped/Time__: Count of dropped messages per unit time (1 second by default).
-* __Latency at Emitter (avg)__: Average latency at the emitter (before being queued).
-* __Latency at Receiver (avg)__: Average latency at the receiver (including time spent in queue).
+* __Latency at Emitter (avg)__: Average message latency at the point of emission.
+* __Latency at Receiver (avg)__: Average message latency at the point of receiving.
 * __Processing Time (avg)__: Average processing time consumed in order to produce messages.
 * __Delivery Policy__: Delivery policy applied to the receiver.
 
