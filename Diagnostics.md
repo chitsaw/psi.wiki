@@ -64,6 +64,8 @@ Selecting an edge (e.g. ColorImage) shows an information panel in the upper left
 * __Processing Time (avg)__: Average processing time consumed in order to produce messages.
 * __Delivery Policy__: Delivery policy applied to the receiver.
 
+Please note that the __Latency at Emitter (avg)__ and __Latency at Receiver (avg)__ statistics listed above capture the message latency, e.g. _CreationTime minus OriginatingTime_, for the messages that are emitted (or received). This is not the same as the latency at the time point the message is actually emitted or received (which would be _CurrentTime minus OriginatingTime_). We plan to add additional statistics to capture this information in a future release.
+
 ![Diagnostics edge stats](DiagnosticsEdgeStats.png)
 
 Note: Message Size is not collected by default (see below, Configuring the Diagnostics Stream).
