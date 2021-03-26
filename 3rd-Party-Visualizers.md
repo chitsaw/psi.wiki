@@ -18,3 +18,4 @@ Some of the visualizers that \\psi provides are implemented in projects/DLLs out
 | :-------- | :----------------- |
 | `Microsoft.Psi.AzureKinect.Visualization.Windows.x64` | Visualizers for AzureKinect tracked bodies. |
 | `Microsoft.Psi.Kinect.Visualization.Windows` | Visualizers for Kinect tracked bodies. |
+| `Microsoft.Psi.LiveCharts.Visualization.Windows` | Visualizers utilizing the [LiveCharts](https://lvcharts.net/) library. |
