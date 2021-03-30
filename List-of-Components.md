@@ -37,7 +37,7 @@ The table below contains the list of \psi components that are available in the c
 | __OnnxModelRunner__ <br> Microsoft.Psi.Onnx | Component that runs an ONNX model. | AnyCPU | Yes |
 | __TinyYoloV2OnnxModelRunner__ <br> Microsoft.Psi.Onnx | Component that runs the Tiny Yolo V2 object detection model. | AnyCPU | Yes |
 | __ImageNetModelRunner__ <br> Microsoft.Psi.Onnx | Component that runs an ImageNet image classification model. | AnyCPU | Yes |
- <h3>Audio processing</h3> | | | |
+| <h3>Audio processing</h3> | | | |
 | __AudioResampler__ <br> Microsoft.Psi.Audio | Component that resamples an audio stream into a different format | AnyCPU | No |
 | __AcousticFeaturesExtractor__ <br> Microsoft.Psi.Audio | Component that extracts acoustic features (e.g. LogEnergy, ZeroCrossing, FFT) from an audio stream | AnyCPU | Yes |
 | <h3>Speech processing</h3> | | | |
