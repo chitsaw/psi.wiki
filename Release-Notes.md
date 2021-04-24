@@ -1,5 +1,139 @@
 For changes in the Github repository since the last release [see here](Changes-Since-Last-Release).
 
+## __2021/04/23: Beta-release, version 0.15.49.1__
+
+### __Overview__:
+
+This release includes various updates to the runtime, tools, and components. Numerous improvements have been made in Platform for Situated Intelligence Studio, including new visualizers and improvements to existing visualizers, new features and improvements to existing features that accelerate working with the tool, improvements in the underlying data access and visualization infrastructure, and other bug fixes. In addition to the changes to PsiStudio, several updates and bug fixes have also been made to the runtime, to diagnostic metrics capture and visualization, and to imaging and calibration components and APIs.
+
+### __Changes to Visualization and Platform for Situated Intelligence Studio__
+
+This release includes numerous updates to Platform for Situated Intelligence Studio, falling into 4 four broad categories: (1) new and updated visualizers, (2) new features for improved usability, (3) changes to infrastructure, and (4) other bug fixes.
+
+(1) New visualizers and updates to existing visualizers:
+
+* Added a visualizer for numeric series, i.e., streams containing `Dictionary<TKey, TNumeric>`, where `TNumeric` is any numeric type (e.g., int, long, double, bool, decimal, and corresponding nullables.) The dictionary keys are automatically converted to strings and act as a series name. A plot is generated for each series.
+* Added a visualizer for a list of `List<Point3D>` as a point cloud.
+* Added a visualizer for depth images which shows them as pseudo-colorized images.
+* Added new visualizers and adapters for spatial camera views.
+* Added a visualizer that displays strings as text in a 2D canvas.
+* Added a visualizer that displays a string with position in a 3D billboard.
+* Added support for displaying image resolution and mouse position in the properties of image and depth image visualizers.
+* Fixed issues with tooltip rendering on nodes in diagnostics visualization.
+* Added a visualizer for MathNet Ray3D objects.
+
+(2) New features and improvements to existing features: 
+* X-Axis and Y-Axis scale properties have been moved from each individual timeline and 2D visualization object to the corresponding visualization panel.  As a result, all visualization Objects in timeline or XY panels now automatically use the same horizontal and vertical scale that has been set via properties of the panel.
+* Added support for displaying additional dataset, session, partition, and stream information in the Dataset panel, to the right of the tree nodes.
+* Added hover-buttons for show/hide and remove visualization objects in the layouts tree, and for closing visualization panels.
+* Added "Expand All Nodes" and "Collapse All Nodes" options on stream tree node context menu.
+* Added a toolbar button in the Layout tab for clearing the layout.
+* Updated playback speed textbox on the toolbar to support speed factors larger than 11. The corresponding increase/decrease buttons double or half the speed factor.
+* Redesigned the context menu system in the Visualizations tab. Visualization panels and visualizers now all contribute to the context menu in a structured way.
+* Added support for visualizing diagnostics information as streams, by right-clicking on an edge in the diagnostics visualizer and creating specific derived stream nodes.
+* Added support for allowing mouse to move without the cursor following the mouse if Shift key is held down.
+* Updated default behavior on opening a dataset to expand sessions only if there is a single session.
+* Added the ability to crop a selection from a partition into a new PsiStore.
+
+(3) Improvements and updates in the data layer and visualization infrastructure:
+* Refactored large parts of the class hierarchy for `VisualizationObject` and `VisualizationObjectView`, to clarify distinctions across the dimensions of data access type (stream value or stream interval), data type, and view type.
+* Refactored the data access layer to better manage object lifetimes and handle disposable (and shared) objects without generating leaks.
+* Refactored stream adapters to rely on virtual methods. Apart from a `GetAdaptedValue` virtual method that was introduced to handle the adaptation, a `Dispose(TDestination destination)` method has been introduced that allows the adapters to properly dispose of items they allocate in the process of adaptation.
+* Refactored `StreamTreeNode` for extensibility by creating a class hierarchy of different kinds of stream tree nodes, and moved functionality from `PluginMap` into `StreamTreeNode` and its related classes.
+* Updated `TimelineCanvasVisualizationObjectView` to be able to work with any stream visualization object, not only timeline visualization objects. This allows creation of an instant value visualization objects that use a timeline view to display information.
+* Removed Pool infrastructure from PsiStudio since it had become obsolete and was not being used.
+
+(4) Other bug fixes and improvements:
+* Fixed UI problem where it was necessary to click on the text of the stream tree node (rather than entire row) to activate context menu.
+* Systematized displayed property names for datasets, sessions, partitions, streams.
+* Fixed an issue where instant data was not immediately populated when opening a new layout.
+* Fixed an issue that did not allow partition names to be changed via property editor.
+* Fixed an issue whereby the partitions did not update correctly in the Datasets view after a batch processing task was run.
+* Fixed an issue in `DisplayImage` whereby images were not immediately shown.
+* Fixed an issue whereby synchronization between a visualization object containing a derived stream member and the stream tree was failing.
+* Eliminated this old InitNew() pattern we had in the visualization objects as it was no longer necessary.
+* Updated infrastructure for computing the order in which visualizers are added to context menus.
+* Fixed an issue in PsiStudio on refreshing the stores after running a batch processing task that overwrites and existing store.
+* Fixed an issue in visualization which would lead to problems if the partition name was different from the underlying store name.
+* Fixed an issue in `DisplayImage` where initialization would not happen on the UI thread.
+* Fixed an issue where users were unable to clear the selection markers if only one of the start or end markers had been set.
+* Fixed an issue where PsiStudio could sometimes crash when loading a Dataset if one of the Partitions in the Dataset was invalid or missing.
+* Fixed dark text rendering of expandable property names.
+
+### __Changes to Runtime__
+
+* Updated infrastructure for importers to allow better lifetime management of objects. The `Importer.OpenStream<>`, `OpenStreamIndex<>`, and `SessionImporter.OpenStream<>` methods now take allocator and deallocator optional parameters, which in turn enables using shared pools when reading streams of a `Shared<T>` type. The importer component now deallocates of shared objects after post via the provided deallocator (by default it disposes of Disposable objects).
+* `PsiStore.Open(...)` now accepts an optional `usePerStreamReaders` flag causing separate importers for each opened stream (default=true). This allows messages to be emitted at a pipeline time approximating the original creation time, regardless of physical interleaved ordering. Setting this parameter to `false` reverts to the older behavior prior to this release.
+* Fixes for computations of pipeline progress estimates.
+* Added an overload to UnmanagedBuffer.CopyFrom that takes an offset and length.
+* Added `PsiStore.SummarizeDistinctKeysInSupplementalMetadata(...)` to add metadata enumerating known keys.
+* Forced PsiStore.EditStream operations to use Unlimited policy to make sure no messages are dropped.
+* Changed Exporter.Write() and .WriteEnvelopes() method to take in IProducer<T>, not just Emitter<T>.
+* Added Size and StreamCount members on IStreamReader interface, as well as Dataset/Session/Partition classes. (Breaking change).
+* Added deliveryPolicy and enableDiagnostics optional parameters on the CreateDerivedPartition APIs.
+* The stream metadata classes (starting with the `IStreamMetadata` interface) have been updated:
+    * `MessageCount` changed from `int` to `long`.
+    * `AverageLatencyMs` renamed to `AverageMessageLatencyMs` and changed from `int` to `double`.
+    * `AverageMessageSize` changed from `int` to `double`.
+    * `PartitionName` and `PartitionPath` renamed to `StoreName` and `StorePath`.
+    * `FirstMessageTime` renamed to `FirstMessageCreationTime`.
+    * `LastMessageTime` renamed to `LastMessageCreationTime`.
+* `PsiStreamMetadata` changes (in addition to `IStreamMetadata`):
+    * Removed `AverageFrequency`.
+    * `AverageLatencyMs` renamed to `AverageMessageLatencyMs` and is now computed from `MessageCount` and `LatencyCumulativeSum`, is now a `double` and is now in *milliseconds* rather than microseconds.
+    * `AverageMessageSize` is now computed from `MessageCount` and `MessageSizeCumulativeSum` and is now a `double`.
+    * `MessageSizeCumulativeSum` added (`long`).
+    * `LatencyCumulativeSum` added (`long`).
+* `Message.Time` renamed `Message.CreationTime`.
+* Added `IStreamMetadata.StreamTimeInterval` (opened to closed time).
+* Added `StreamTimeInterval` property to `Importer`, `SessionImporter` and `MetadataCache`.
+* Renamed `IStreamMetadata.AverageLatencyMs` to `AverageMessageLatencyMs`.
+* Fixed an issue in which streams read from a \psi stores could produce messages with a `CreationTime` _after_ the current pipeline time.
+* Fixed a store seek bug on index boundaries.
+
+### __Changes to Diagnostics__
+
+* Expanded and systematized computation of diagnostic statistics to include counts of emitted messages, as well as emitting and receiving latency. Updated the computation of some diagnostic metrics. Statistics now include both averages and last values. Renamed some of the other members.
+* Components can customize the node name in diagnostic visualization by overriding the ToString() method on the component class.
+* Fixed a bug on displaying stream information in the pipeline graph when two components are connected by multiple streams.
+* Changed the default for heatmap visualization to be the receiving latency.
+
+### __Changes to Imaging__
+
+* Added an overload to `ImageBase.CopyFrom` that takes an offset and length.
+* Added image operators for color averaging.
+* Added support for specifying invalid values in `PseudoColorize` image operation and stream operator. The pseudocolorized images are now in BGRA_32bpp format.
+* Added new RGB_24bpp PixelFormat.
+* Changed `SetPixel` on `DepthImages` to use ushort rather than int.
+* Added `GetPixel` and `ToPixelFormat` methods.
+* Added `GetPixelRange` method for `DepthImage`.
+* Fixed incorrect byte ordering in `SetPixel` for certain pixel formats.
+* Fixed "Buffer too small" error when creating certain images with non-aligned strides.
+* Fixed bugs in the `Flip`, `Invert` and `Threshold` operators.
+* Fixed several bugs related to pixel format conversions.
+* Small fix in image decoder and encoder components to allow pass-through of null messages.
+
+### __Changes to Batch processing__
+
+* Batch processing task attributes now allow for specifying the output store name and path, the replay descriptor, the pipeline delivery policy, and whether to enable pipeline diagnostics.
+* Dataset APIs extended to allow for specifying pipeline delivery policy and enabling diagnostics when computing derived partitions.
+* Improved progress estimates for computing derived partitions over datasets by considering session durations.
+* Expanded progress window when running batch processing tasks to include data size, time elapsed and estimated time remaining.
+
+### __Changes to Calibration__
+
+* BREAKING CHANGE: Calibration: Merged `DepthExtensions` and `RotationExtensions` into a new static class, `CalibrationExtensions`.
+
+### __Changes to PsiStoreTool__
+
+* Added `OutputPath` parameter to `Concat`, `Crop`, `Encode` operations. These operations are now outputting stores in the specified paths. If a store already exists at the specified output path, the tool asks for confirmation to overwrite.
+* Systematized the options and their explanations for the various commands.
+* Added `analyze` verb to PsiStoreTool to measure how well messages streams are interleaved within a store.
+
+### __Changes to ONNX__
+
+* Fixed a bug in the bounding box computation of the TinyYoloV2 ONNX model runner.
+
 ## __2020/12/07: Beta-release, version 0.14.35.3__
 
 ### __Overview__:
