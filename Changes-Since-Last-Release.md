@@ -3,3 +3,5 @@ The following are changes that have been made in [the Github repository](https:/
 <!--
 * [Description of change](https://github.com/microsoft/psi/commit/<commitid>)
 -->
+
+* [Additional image drawing methods and operators.](https://github.com/microsoft/psi/commit/a0c174e7ea90ae358ac80dd9fd31fd766cd107f7)
