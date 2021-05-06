@@ -55,6 +55,7 @@
 **Community**
 * [[Getting Help]]
 * [[Contributing]]
+* [[Repositories by Third Parties]]
 * [[Who Is Using]]
 * [[Acknowledgements]]
 
