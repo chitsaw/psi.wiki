@@ -20,8 +20,8 @@ Moving forward, we plan to prioritize addressing the bugs and issues that are di
 
 ### Integrations with other Technologies
 
-- A sample application showing how to integrate with Teams bots
-- A sample application showing how to integrate with Microsoft's HoloLens 2
+- A sample application showing how to integrate with Teams bots;
+- A sample application showing how to integrate with Microsoft's HoloLens 2;
 
 ### Data processing and Machine Learning
 
