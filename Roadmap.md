@@ -1,33 +1,43 @@
 This is an early version of Platform for Situated Intelligence, which includes the runtime, visualization tools, and an initial set of components (mostly geared towards audio and visual processing).
+The Platform for Situated Intelligence codebase is currently in beta and various aspects of the platform are at different levels of completion and robustness, and we will still likely be making some breaking API changes. 
 
-The codebase is currently in beta and various aspects of the platform are at different levels of completion and robustness, and we will still likely be making some breaking API changes. 
+Moving forward, we plan to prioritize addressing the bugs and issues that are discovered. The [Roadmap](#Roadmap) section below describes some of the areas we plan to focus our development efforts in the near future. The [Features Planned for Next Release](#FeaturesPlannedForNextRelease) section of this page contains more specific information about features we hope to make available in the next release. 
 
-Moving forward, we plan to prioritize addressing the bugs and issues that are discovered. The roadmap below describes some of the areas we plan to focus our efforts on moving forward:
+We're also excited to hear back from the community on ideas of new features you'd like to see developed. Feel free to share feature requests by creating a new discussion in the [Ideas discussion category](https://github.com/microsoft/psi/discussions/categories/ideas), or simply open an issue and tag it with `feature request` tag.
 
-### Runtime
+<a name="Roadmap"></a>
 
-- evolving the documentation with additional topics, including adding more samples and walkthroughs;
+# Roadmap
 
-### Visualization and Platform for Situated Intelligence Studio 
+The major areas of focus for the near future are:
 
-- refining the support for data annotation scenarios in PsiStudio;
-- refining existing visualizers;
-- evolving and documenting the support for third-party visualizers and batch task processing in PsiStudio;
+#### Visualization and Platform for Situated Intelligence Studio
 
-### Situated Interaction Foundation
+- Continue to refine the support for data annotation scenarios in PsiStudio;
+- Refine and extend the set of existing visualizers;
+- Evolve and document the support for third-party visualizers and batch task processing in PsiStudio;
 
-- providing a toolkit (set of components) that enable rapid development of physically situated interactive systems;
+#### Situated Interaction Foundation
 
-### Integrations with other Technologies
+- Provide a toolkit (set of components, APIs and representations) that enable rapid development of physically situated interactive systems;
 
-- A sample application showing how to integrate with Teams bots;
-- A sample application showing how to integrate with Microsoft's HoloLens 2;
+#### Integrations and interoperation with other ecosystems
 
-### Data processing and Machine Learning
+- A sample application showing how use \psi to create Microsoft Teams bots;
+- Components and sample code for streaming sensor data from Microsoft's HoloLens 2 into a \psi application;
 
-- evolving and better documenting data-processing APIs;
-- providing infrastructure and APIs for supporting the machine-learning development loop; 
+#### Data processing and Machine Learning
 
-### Planned for Next Release
+- Evolve and better document the data-processing APIs;
+- Provide infrastructure and APIs for supporting the machine-learning development loop; 
 
-- Some small improvements to visualization in PsiStudio;
+<a name="FeaturesPlannedForNextRelease"></a>
+
+# Features Planned for Next Release
+
+This section contains more specific information about features we hope to make available in the next release. We will continue to update the list below on a faster cadence moving forward, so feel free to check back often. 
+
+#### __Visualization and PsiStudio__
+
+* Support for font size and border thickness in billboard visualizer;
+* Support for throughput statistics (per hour, min, sec.) in dataset / session / partition / streams tree;
