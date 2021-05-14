@@ -42,3 +42,4 @@ This section contains more specific information about features we hope to make a
 * Support for font size and border thickness in billboard visualizer;
 * Support for throughput statistics (per hour, min, sec.) in dataset / session / partition / streams tree;
 * Visualizer for 3D graphs;
+* WinML-based ONNX model runner component;
