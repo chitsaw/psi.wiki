@@ -86,6 +86,7 @@ using (var pipeline = Pipeline.Create())
     var writer = new Mpeg4Writer(pipeline, "output.mp4", 1920, 1080, Microsoft.Psi.Imaging.PixelFormat.BGR_24bpp);
     audioCapture.Out.PipeTo(writer.AudioIn);
     webcam.Out.PipeTo(writer.ImageIn);
-    pipeline.Run(System.TimeSpan.FromSeconds(30));
+    pipeline.RunAsync();
+    pipeline.WaitAll(TimeSpan.FromSeconds(30));
 }
 ```
