@@ -79,7 +79,7 @@ using (var pipeline = Pipeline.Create())
     var webcam = new MediaCapture(pipeline, 1920, 1080, 30.0);
 
     var audioConfig = new Microsoft.Psi.Audio.AudioCaptureConfiguration();
-    audioConfig.OutputFormat = WaveFormat.Create16BitPcm(48000, 2);
+    audioConfig.Format = WaveFormat.Create16BitPcm(48000, 2);
 
     var audioCapture = new Microsoft.Psi.Audio.AudioCapture(pipeline, audioConfig);
 
