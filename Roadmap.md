@@ -43,3 +43,21 @@ This section contains more specific information about features we hope to make a
 * Support for throughput statistics (per hour, min, sec.) in dataset / session / partition / streams tree;
 * Visualizer for 3D graphs;
 * WinML-based ONNX model runner component;
+* Support for parameterizable batch task processing (including editing parameters in PsiStudio upon launching batch tasks);
+* Support for displaying information about the time taken by 3D visualizers in updating the data (for visualizer performance diagnosis);
+* Improved performance for point-cloud visualizer;
+* Add visualizer for 3D text objects;
+* Add visualizer for 3D graph objects;
+* Refactor / systematize base classes for ModelVisual3D collection visualization objects;
+* Add support for displaying auxiliary information about throughput statistics in Datasets tree;
+
+#### __Runtime__
+* Rationalize vector join operations;
+* More informative exception messages to aid in debugging when emitters encounter out-of-order messages;
+* Extend `Processor` component and corresponding `Process()` stream operator to allow for an action to be executed when input stream closes; add `Last()` stream operator
+
+#### __Components and Stream Operators__ 
+* Add basic support for image convolution operations (on grayscale images);
+* Updates to rationalize some of the imaging operators;
+
+
