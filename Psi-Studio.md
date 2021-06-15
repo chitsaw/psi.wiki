@@ -1,6 +1,6 @@
 Visualization of multimodal streaming data plays a central role in developing multimodal, integrative-AI applications. Visualization scenarios in \\psi are enabled by the __Platform for Situated Intelligence Studio__,  (which we will refer to in short as PsiStudio). The tool allows you to create complex visualization layouts, using multiple visualizers for streams of different types (from simple streams of doubles to 2D images, 3D depth maps, etc.). 
 
-This tutorial can help you get started with visualizing aspects of PsiStudio. For more information regarding data annotation, please see the [Time Interval Annotations](Time-Interval-Annotations) tutorial. An additional useful resource for learning how to use PsiStudio is a [video tutorial](https://www.microsoft.com/en-us/research/people/sandrist/) presented during the April 2021 Platform for Situated Intelligence workshop.
+This tutorial can help you get started with visualizing aspects of PsiStudio. For more information regarding data annotation, please see the [Time Interval Annotations](Time-Interval-Annotations) tutorial. An additional useful resource for learning how to use PsiStudio is [this video tutorial](https://www.microsoft.com/en-us/research/people/sandrist/) presented during the [April 2021 Platform for Situated Intelligence workshop](https://www.microsoft.com/en-us/research/event/psi-workshop/#!agenda).
 
 The tutorial below is structured in the following easy steps:
 
