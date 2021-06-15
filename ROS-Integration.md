@@ -1,6 +1,8 @@
 The [ROS Bridge](https://github.com/Microsoft/psi/tree/master/Sources/Integrations/ROS/Microsoft.Psi.ROS) may be used to integrate ROS components into a \\psi system.
 Generally a long-running ROS system is integrated into a \\psi application by constructing components utilizing the bridge to become proper publishers and subscribers over ROS protocols; exposing as emitters and receivers.
 
+A further discussion of interoperating with ROS and a walkthrough of the below Turtle Sample was [presented and recorded here](https://www.youtube.com/watch?v=7Wh4Xr1Bazg&t=4911s) during the [April 2021 Platform for Situated Intelligence workshop](https://www.microsoft.com/en-us/research/event/psi-workshop/#!agenda).
+
 ## Samples
 
 After reading about the ROS bridge, the sample applications are a great way to understand how to integrate with \\psi.
