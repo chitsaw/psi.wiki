@@ -21,8 +21,8 @@
 * [[Stream Generators]]
 * [[Parallel Operator]]
 * [[Intervals]]
-* [[Psi Studio]]
-* [[Time Interval Annotations]]
+* [Data Visualization (PsiStudio)](Psi-Studio)
+* [Data Annotation (PsiStudio)](Time-Interval-Annotations)
 
 **[[Other Topics]]**
 * [[Remoting]]
