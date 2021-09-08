@@ -120,6 +120,22 @@ while True:
     print "Originating Time: ", repr(j['originatingTime'])
 ```
 
+Or may be similarly consumed in Node.js/JavaScript using the [ZeroMQ library](https://zeromq.org/languages/nodejs/):
+
+```javascript
+var zmq = require("zeromq"), sock = zmq.socket("sub");
+
+sock.connect("tcp://127.0.0.1:12345");
+sock.subscribe("sin-topic");
+
+sock.on("message", function(topic, payload) {
+    var data = JSON.parse(payload);
+    var message = data.message;
+    var originatingTime = data.originatingTime;
+    console.log("Message: " + message + " (" + originatingTime + ")");
+});
+```
+
 \\psi may also consume message that have been produced from "outside." For example, the below Python code produces an infinite stream of random doubles:
 
 ```python
@@ -133,7 +149,22 @@ while True:
     payload = {}
     payload['message'] = random.uniform(0, 1)
     payload['originatingTime'] = datetime.datetime.now().isoformat()
-    socket.send_multipart(['test-topic'.encode(), json.dumps(payload).encode('utf-8')])
+    socket.send_multipart(['random-topic'.encode(), json.dumps(payload).encode('utf-8')])
+```
+
+Or similarly from Node.js/JavaScript:
+
+```javascript
+var zmq = require("zeromq"), sock = zmq.socket("pub");
+
+sock.bindSync("tcp://127.0.0.1:12345");
+
+setInterval(function() {
+    var payload = {
+        message: Math.random(),
+        originatingTime: new Date().toISOString() };
+    sock.send(["random-topic", JSON.stringify(payload)]);
+}, 100);
 ```
 
 The schema of the `message` itself is arbitrary, but the fact that there is a root-level `"message"` and `"originatingTime"` is required and the time is expected to be ISO 8601 formated. Also, remember that the payload is not a string, but UTF-8 encoded bytes.
@@ -143,13 +174,13 @@ The stream of random doubles can then be easily consumed in \\psi:
 ```csharp
 using (var p = Pipeline.Create())
 {
-    var mq = new NetMQSource<double>(p, "test-topic", "tcp://localhost:12345", JsonFormat.Instance);
+    var mq = new NetMQSource<double>(p, "random-topic", "tcp://localhost:12345", JsonFormat.Instance);
     mq.Do(x => Console.WriteLine($"Message: {x}"));
     p.Run();
 }
 ```
 
-Notice that in the above example, the Python code generates timestamps with `datetime.now().isoformat()`. This is fine when messages _originate_ in Python. The timestamp represents the _originating_ time of the message. In the case where Python code is consuming a \\psi stream, doing some work with it and producing a resulting output stream it is more appropriate to use the original time of the message from \\psi as the originating time for the output. This allows for joins and other time algebra to work correctly back in \\psi. For example:
+Notice that in the above example, the Python code generates timestamps with `datetime.now().isoformat()`. This is fine when messages _originate_ in Python. The timestamp represents the _originating_ time of the message. In the case where Python code is consuming a \\psi stream, doing some work with it and producing a resulting output stream it is more appropriate to use the original time of the message from \\psi as the originating time for the output. This allows for joins and other time algebra to work correctly back in \\psi. For example in Python:
 
 ```python
 while True:
@@ -159,7 +190,7 @@ while True:
     payload = {}
     payload['message'] = result
     payload['originatingTime'] = j['originatingTime'] # use original time
-    socket.send_multipart(['test-topic'.encode(), json.dumps(payload).encode('utf-8')])
+    socket.send_multipart(['random-topic'.encode(), json.dumps(payload).encode('utf-8')])
 ```
 
 # Alternatives to \\psi Store Format
