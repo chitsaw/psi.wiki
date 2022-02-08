@@ -25,7 +25,10 @@
 * [Data Annotation (PsiStudio)](Time-Interval-Annotations)
 
 **[[Other Topics]]**
-* [[Remoting]]
+* [[Distributed Systems]]
+    * [Remoting](Remoting)
+    * [Clock Synchronization](Clock-Synchronization)
+    * [Rendezvous System](Rendezvous-System)
 * [Bridging to Other Ecosystems](Bridging-to-Other-Ecosystems)
     * [Bridging to ROS](ROS-Integration)
     * [Bridging to Python](Python-Interop-Walkthrough)
@@ -49,6 +52,7 @@
 * [[Media Overview]]
 * [[ONNX Overview]]
 * [[Finite State Machine Toolkit]]
+* [[Mixed Reality Overview]]
 
 [**API Reference**](https://microsoft.github.io/psi/api/Microsoft.Psi.html)
 

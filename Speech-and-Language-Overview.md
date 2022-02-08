@@ -1,11 +1,8 @@
 Situated interactive applications often need to deal with speech when communicating with users using natural language. The `Microsoft.Psi.Speech` and `Microsoft.Psi.Language` namespaces provide components and data types for basic speech recognition, voice activity detection and text-to-speech synthesis (Windows only).
 
-## Speech recognition
-
-\\psi provides a number of speech recognition components based on different speech recognition technologies.
+## Speech Recognition Components
 
 - [SystemSpeechRecognizer](#SystemSpeechRecognizer) (Windows only) - Uses the [System.Speech.Recognition.SpeechRecognitionEngine](https://msdn.microsoft.com/en-us/library/system.speech.recognition.speechrecognitionengine.aspx) that is based on Desktop Speech technology that comes with the .NET Framework on Windows.
-- [MicrosoftSpeechRecognizer](#MicrosoftSpeechRecognizer) (Windows only) - Uses the [Microsoft.Speech.Recognition.SpeechRecognitionEngine](https://msdn.microsoft.com/en-us/library/microsoft.speech.recognition.speechrecognitionengine.aspx) that is based on the [Microsoft Speech Platform](https://msdn.microsoft.com/en-us/library/hh361572.aspx) (requires a separate download and installation).
 - [AzureSpeechRecognizer](#AzureSpeechRecognizer) - Uses the [Azure Speech Service](https://azure.microsoft.com/en-us/services/cognitive-services/speech-services) that is part of Microsoft Cognitive Services.
 
 <a name="SystemSpeechRecognizer"></a>
@@ -50,7 +47,7 @@ using (var pipeline = Pipeline.Create())
 
 The speech recognizer components generate recognition results which are represented by a `SpeechRecognitionResult` object. Results may be either partial or final (as indicated by the `IsFinal` property). Each result object contains one or more `Alternates`, each representing a single hypothesis. The top hypothesis may be accessed directly via the `Text` property. In addition, the raw audio associated with the recognition result is stored in the `Audio` property.
 
-**NOTE:** Due to the fact that the partial and final recognition result event times are estimated from the audio stream position of the underlying recognition engine, the originating times of messages from the `SystemSpeechRecognizer` and `MicrosoftSpeechRecognizer` components may not reflect the exact times of the corresponding utterances in the input audio stream. See [this issue](https://github.com/Microsoft/psi/issues/20) for more details.
+**NOTE:** Due to the fact that the partial and final recognition result event times are estimated from the audio stream position of the underlying recognition engine, the originating times of messages from the `SystemSpeechRecognizer` component may not reflect the exact times of the corresponding utterances in the input audio stream. See [this issue](https://github.com/Microsoft/psi/issues/20) for more details.
 
 <a name="Grammars"></a>
 
@@ -134,11 +131,6 @@ Grammar rules may be annotated with semantic tags to augment them with semantic 
 ```
 
 With the above grammar configured, a recognized phrase of "remind me in a minute" would result in an `IntentData` message containing a single intent of `RepeatReminder` and an entity of `Snooze` with a value of `1`.
-
-<a name="MicrosoftSpeechRecognizer"></a>
-
-### The MicrosoftSpeechRecognizer component
-The `MicrosoftSpeechRecognizer` component, like the `SystemSpeechRecognizer` component, performs speech recognition on a stream of audio. However, it is implemented using the [Microsoft Server Speech Platform SDK](https://msdn.microsoft.com/en-us/library/hh361572.aspx). The usage of this component and its API are almost identical to that of the `SystemSpeechRecognizer` component. However, the `MicrosoftSpeechRecognizer` currently only supports [grammar-based](#Grammars) speech recognition.
 
 <a name="AzureSpeechRecognizer"></a>
 

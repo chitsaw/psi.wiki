@@ -514,4 +514,8 @@ webcamFrames
 var detectedFaces = faceDetector.Faces;
 ```
 
+## Rendezvous
+
+Notice that in this walkthrough we have hardcoded the IP addresses and port numbers. It should be noted that there is a [Rendezvous system](Rendezvous-System) available, allowing endpoints to advertise themselves to facilitate discovery at runtime and there is a [Python client](Rendezvous-System#python-client) for this system.
+
 Hopefully this has been helpful. Have fun!

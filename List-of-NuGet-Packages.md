@@ -13,6 +13,7 @@ The table below contains the list of Platform for Situated Intelligence NuGet pa
 | Microsoft.Psi.CognitiveServices.Vision      | Provides components for using Microsoft's Cognitive Services Vision API. | Yes | Yes | AnyCPU |
 | Microsoft.Psi.Data    | Provides APIs for manipulating datasets. | Yes | Yes | AnyCPU |
 | Microsoft.Psi.DeviceManagement    | Provides data structures that support enumerating devices. | Yes | Yes | AnyCPU |
+| Microsoft.Psi.Filters    | Provides various signal processing filter components. | Yes | Yes | AnyCPU |
 | Microsoft.Psi.Imaging      | Provides APIs and components for representing and manipulating images. | Yes | Yes | AnyCPU |
 | Microsoft.Psi.Imaging.Linux      | Provides Linux-specific components for encoding and decoding images. | Yes | - | AnyCPU |
 | Microsoft.Psi.Imaging.Windows      | Provides Windows-specific components for encoding and decoding images. | - | Yes | AnyCPU |
@@ -23,13 +24,15 @@ The table below contains the list of Platform for Situated Intelligence NuGet pa
 | Microsoft.Psi.Language    | Provides data structures for natural language processing. | Yes | Yes | AnyCPU |
 | Microsoft.Psi.Media.Linux    | Provides Linux-specific APIs and components for audio-visual capture. | Yes | - | AnyCPU |
 | Microsoft.Psi.Media.Windows.x64    | Provides Windows-specific APIs and components for audio-visual capture and processing. | - | Yes | x64 |
-| Microsoft.Psi.MicrosoftSpeech.Windows    | Provides Windows-specific components for the using the Microsoft.Speech recognition platform. | - | Yes | AnyCPU |
+| Microsoft.Psi.MixedReality    | Provides data structures and components for processing inputs and rendering in mixed-reality using StereoKit. | - | Yes | AnyCPU |
+| Microsoft.Psi.MixedReality.UniversalWindows    | Provides UWP-specific data structures and components for processing inputs and rendering in mixed-reality using StereoKit. | - | Yes | ARM |
 | Microsoft.Psi.Onnx.Cpu   | Provides components for running ONNX models without a GPU. | Yes | Yes | AnyCPU |
 | Microsoft.Psi.Onnx.Gpu   | Provides components for running ONNX models with a supported GPU. | Yes | Yes | AnyCPU |
 | Microsoft.Psi.Onnx.ModelRunners.Cpu   | Provides components for running pre-trained ONNX models without a GPU. | Yes | Yes | AnyCPU |
 | Microsoft.Psi.Onnx.ModelRunners.Gpu   | Provides components for running pre-trained ONNX models with a supported GPU. | Yes | Yes | AnyCPU |
-| Microsoft.Psi.ROS   | Provides APIs for using ROS from .NET Framework | Yes | Yes | AnyCPU |
+| Microsoft.Psi.ROS   | Provides APIs for using ROS from .NET. | Yes | Yes | AnyCPU |
 | Microsoft.Psi.Runtime    | Provides the core APIs and components for Platform for Situated Intelligence. | Yes | Yes | AnyCPU |
 | Microsoft.Psi.Runtime.Windows    | Provides Windows-specific perf counter APIs for Platform for Situated Intelligence. | - | Yes | AnyCPU |
+| Microsoft.Psi.Spatial.Euclidean | Provides types and methods for representing various 3D shapes and spatial operations, extending functionality already provided by `MathNet.Spatial.Euclidean`. | Yes | Yes | AnyCPU |
 | Microsoft.Psi.Speech    | Provides data structures, APIs and components for speech processing. | Yes | Yes | AnyCPU |
 | Microsoft.Psi.Speech.Windows    | Provides Windows-specific components for speech processing. | - | Yes | AnyCPU |

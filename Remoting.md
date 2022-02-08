@@ -20,6 +20,8 @@ A late-connecting app will be replayed anything missed.
 
 ## Usage
 
+Note: The `RemoteExporter` and `RemoteImporter` components below rely on TCP/UDP sockets, and all communication happens in the clear. These communication channels are not secure, and the user must ensure the security of the network as appropriate.
+
 On the sending side, create a `RemoteExporter` and write to it's `Exporter` as you would any store:
 
 ```csharp

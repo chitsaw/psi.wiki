@@ -17,7 +17,7 @@ Operations that apply only to depth image streams include:
 
 Some operations have overloads for both types:
 
-* `Crop()` - Crops a shared image or depth image using the specified rectangle.
+* `Crop(...)` - Crops a shared image or depth image using the specified rectangle.
 * `Decode(...)` - Decodes an encoded (depth)image using a specified decoder component or stream decoder.
 * `Encode(...)` - Encodes a shared (depth)image using a specified encoder component or stream encoder.
 
@@ -36,8 +36,8 @@ Many operations apply only to regular image streams:
 * `Rotate(...)` - Rotates a shared image by the specified angle.
 * `Scale(...)` - Scales a shared by the specified scale factors.
 * `Threshold(...)` - Thresholds the image. See Threshold for what modes of thresholding are available.
-* `ToGray(...)` - Converts a shared image to grayscale.
-* `ToPixelFormat(...)` - Converts the source image to a different pixel format.
+* `Convert(...)` - Converts a shared image to a different pixel format.
+* `Convolve(...)` - Convolves a shared image with a specified kernel.
 * `Transform(TransformDelegate, PixelFormat, ...)` - Converts a shared image to a different pixel format using the specified transformer.
 
 ## Basic Components

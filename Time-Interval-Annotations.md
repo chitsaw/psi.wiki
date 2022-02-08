@@ -1,187 +1,116 @@
 This document provides an introduction to performing time interval annotations in Platform for Situated Intelligence Studio. It explains how to construct your own annotation schemas and definitions, and how to create annotation streams. The tutorial is structured in the following sections:
 
 1. [**Overview**](#Overview): explains the capabilities of the annotations system in PsiStudio.
-2. [**Unrestricted Annotation Schema**](#UnrestrictedAnnotationSchema): explains the structure of unrestricted annotation schemas.
-3. [**Finite Annotation Schema**](#FiniteAnnotationSchema): explains the structure of finite annotation schemas.
-4. [**Annotation Definition**](#AnnotationDefinition): explains the structure of an annotation definition JSON document.
+2. [**Unrestricted Annotation Schemas**](#UnrestrictedAnnotationSchema): explains the structure of unrestricted annotation schemas.
+3. [**Enumerable Annotation Schemas**](#FiniteAnnotationSchema): explains the structure of enumerable annotation schemas.
+4. [**Loading Annotation Schema Files**](#AnnotationSchemaFiles): explains how PsiStudio loads annotation schemas.
 5. [**Creating an Annotation Stream**](#CreatingAnAnnotationStream): explains how to create a new annotation stream in PsiStudio.
 6. [**Annotation Editing**](#AnnotationEditing): explains how to add, edit, and delete annotations in PsiStudio.
 7. [**Saving Changes**](#SavingChanges): explains how to save your changes after editing.
 
 <a name="Overview"></a>
 
+__NOTE__: As of release 0.16, PsiStudio supports _multi-track_ annotations, where temporal annotations on a single stream may overlap with each other. The documentation below has not yet been updated to reflect this additional functionality. We plan to update it shortly.
+
 ## 1. Overview
 
-Platform for Situated Intelligence Studio (or PsiStudio) enables the creation of time interval annotations, that is, annotated temporal events with specified start and end times. Time interval annotations may contain any number of _tracks_, and each track may use its own annotation schema. for example, the image below illustrates temporal annotations performed to identify utterances, together with their transcript (in the first track), and valence (in the second track).
+Platform for Situated Intelligence Studio (or PsiStudio) enables the creation of time interval annotations, that is, annotated temporal events with specified start and end times. Time interval annotations may contain any number of _attributes_, and each attribute may use its own annotation value schema. For example, the image below illustrates temporal annotations performed to identify utterances, together with two attributes: their transcript, and their valence.
 
 ![Annotations (loading a store)](Annotations.Example.PNG)
 
-Psistudio supports both _unrestricted_ annotation schemas, in which the set of possible values an annotation might take is infinite - such as the transcriptions above, as well as _finite_ annotation scehmas, where the set of possible values an annotation may take is known a priori - such as the valence above, which can have one of three possible values: _positive_, _negative_, or _neutral_.
+Psistudio supports both _unrestricted_ annotation value schemas, in which the set of possible values an attribute might take is open, or unrestricted - such as the transcriptions above, as well as _enumerable_ annotation value schemas, where the set of possible values an attribute may take is known in advance - such as the valence above, which can have one of three possible values: _positive_, _negative_, or _neutral_.
 
 <a name="UnrestrictedAnnotationSchema"></a>
 
-## 2. Unrestricted Annotation Schema
+## 2. Unrestricted Attribute Value Schemas
 
-An unrestricted annotation schema is one where no constraints are imposed on the possible values that an instance of the annotation schema may take. Annotation schemas can be defined in `.json` files, and an example of an unrestricted annotation schema object useful for performing transcriptions is shown below.
+An unrestricted annotation schema is one where no constraints are imposed on the possible values that an annotation may take. Annotation schemas are defined via `.json` files, and an example of an unrestricted annotation schema useful for performing transcriptions is shown below.
 
 ``` json
 {
-    "$type": "Microsoft.Psi.Data.Annotations.AnnotationSchema`1[[System.String, mscorlib]], Microsoft.Psi.Data",
-    "Name": "TranscriptSchema",
-    "IsFiniteAnnotationSchema": false,
-    "DefaultValue": "Hello World",
-    "Metadata": {
-        "BorderColor": "LightSkyBlue",
-        "FillColor": "Cyan",
-        "TextColor": "Blue",
-        "BorderWidth": 1.0
+    "Name": "Utterance",
+    "AttributeSchemas": [
+	{
+            "Name": "Transcript",
+            "Description": "The utterance transcript",
+            "ValueSchema": {
+                "$type": "Microsoft.Psi.Data.Annotations.StringAnnotationValueSchema, Microsoft.Psi.Data",
+                "FillColor": "Cyan",
+                "TextColor": "Blue",
+                "DefaultValue": "Hello World",
+            }
+	}
+	]
     }
 }
- ```
+```
 
-The _$type_ property specifies the type of the annotation schema, all PsiStudio annotation schemas must derive from the generic `Microsoft.Psi.Data.Annotations.AnnotationSchema<T>`. In this case our schema is of type `Microsoft.Psi.Data.Annotations.AnnotationSchema<string>`, which is to say, each value in this annotation schema will be of type `System.String`. Since this is an unrestricted annotation schema, instances of this annotation schema may contain any System.String.
+The annotation schema above defines a single attribute named "Transcript", and the _ValueSchema_ property describes the _annotation value schema_ for the values this attribute may take. In this case our schema is of type `Microsoft.Psi.Data.Annotations.StringAnnotationValueSchema`, which implements an unrestricted annotation schema with values of type `System.String`. 
 
-Next, the _Name_ property specifies the name of this annotation schema definition.
-
-The _Default Value_ property indicates the default value that a newly created instance of this schema should take. In this case, whenever we add a new annotation in PsiStudio its initial value will be "Hello World".
-
-The _Metadata_ object allows us to specify several visual properties, including border color, border width, fill color, and text color of the time interval annotations that are created using this schema.
-
-Finally, the _IsFiniteAnnotationSchema_ property specifies whether or not this annotation schema is finite. In the next section we discuss how finite annotation schemas differ from unrestricted schemas.
+The additional visual properties of _FillColor_ and _TextColor_ are also specified, indicating how PsiStudio will render the attribute. Finally, _DefaultValue_ (in this case "Hello World") specifies which value a new temporal annotation of this type is instantiated with upon creation.
 
 <a name="FiniteAnnotationSchema"></a>
 
-## 3. Finite Annotation Schema
+## 3. Enumerable Annotation Schemas
 
-A finite annotation schema is one where the set of valid values an annotation may take is finite and known a priori. An example of a finite annotation schema definition used to characterize the valence of an utterance as _positive_, _negative_, or _neutral_ is shown below:
-
-``` json
-{
-	"$type": "Microsoft.Psi.Data.Annotations.FiniteAnnotationSchema`1[[System.String, mscorlib]], Microsoft.Psi.Data",
-	"Name": "ValenceSchema",
-	"IsFiniteAnnotationSchema": true,
-	"DefaultValue": "Neutral",
-	"Metadata": {
-		"BorderColor": "LightGray",
-		"FillColor": "DarkGray",
-		"TextColor": "White",
-		"BorderWidth": 1.0
-	},
-	"SchemaValues": [{
-			"Value": "Negative"
-		},
-		{
-			"Value": "Neutral"
-		},
-		{
-			"Value": "Positive",
-			"Metadata": {
-				"BorderColor": "Red",
-				"FillColor": "Red",
-				"TextColor": "White",
-				"BorderWidth": 1.0
-			}
-		}
-	]
-}
-```
-
-This JSON is very similar to the unrestricted annotation schema we defined in the previous section, but with a few differences.
-
-The _$type_ property for a finite annotation schema must derive from `Microsoft.Psi.Data.Annotations.FiniteAnnotationSchema<T>`, and in this case our schema is of type `Microsoft.Psi.Data.Annotations.FiniteAnnotationSchema<string>`.
-
-The _IsfiniteAnnotationSchema_ flag is set to _true_ for a finite annotation schema.
-
-Most importantly, the _SchemaValues_ object defines all the possible values for an instance of a finite annotation schema. An instance of this schema may only take on one of the values defined by the SchemaValues object.  In this case we have three possible (or valid) values; _Negative_, _Neutral_, and _Positive_. Note also that we have defined the color scheme for this finite annotation schema with the _Metadata_ object in the same way as we did before - this specifies the default visual properties an annotation will use. Notice that we can also define a _Metadata_ object for each of the individual values. This metadata will override the default. In this case, for the annotations where the valence is _Positive_, we've defined a separate color scheme so that positive values will stand out when we visualize the annotations stream in PsiStudio, as shown below.
-
-<a name="AnnotationDefinition"></a>
-
-## 4. Annotation Definition
-
-An _annotation definition_ is the complete definition of an annotation scheme and can contain any number of _tracks_ contained by a single annotation instance.  The structure of an annotation definition JSON file is shown below:
-
-```
-{
-    "Name": "<Annotation Definition Name>",
-    "SchemaDefinitions": [{
-            "Name": "<TrackName1>",
-            "Schema": <AnnotationSchema1>
-        }, {
-            "Name": "<TrackName2>",
-            "Schema": <AnnotationSchema2>
-        },
-        ...
-           {
-            "Name": "<TrackNameN>",
-            "Schema": <AnnotationSchemaN>
-        },
-    ]
-}
-```
-Generally, the top-level _Name_ property would be the same as the filename of the JSON file on disk. This is followed by the `SchemaDefinitions` collection, and each object in this collection has a track name followed by the annotation schema defined for the track.
-
-We're going to create a two track annotation definition named `TestDefinition` in a file called `TestDefinition.pad` (all annotation definition files should have the `.pad` extension). The first track will be named `Transcript` and will use the `TranscriptSchema` we defined above. The second track will be named `Valence` and will use the `ValenceSchema` we defined above.
-
-Putting everything together we end up with a complete annotation definition as follows:
+An _enumerable_ annotation schema is one where the set of valid values an annotation may take is finite and known a priori. Below, we extend the schema above with a `Valence` attribute that uses an enumerable annotation schema to characterize the valence of an utterance as _positive_, _negative_, or _neutral_:
 
 ``` json
 {
-    "Name": "TestDefinition",
-    "SchemaDefinitions": [{
+    "Name": "Utterance",
+    "AttributeSchemas": [
+	{
             "Name": "Transcript",
-            "Schema": {
-                "$type": "Microsoft.Psi.Data.Annotations.AnnotationSchema`1[[System.String, mscorlib]], Microsoft.Psi.Data",
-                "Name": "TranscriptSchema",
-                "IsFiniteAnnotationSchema": false,
+            "Description": "The utterance transcript",
+            "ValueSchema": {
+                "$type": "Microsoft.Psi.Data.Annotations.StringAnnotationValueSchema, Microsoft.Psi.Data",
+                "FillColor": "Cyan",
+                "TextColor": "Blue",
                 "DefaultValue": "Hello World",
-                "Metadata": {
-                    "BorderColor": "LightSkyBlue",
-                    "FillColor": "Cyan",
-                    "TextColor": "Blue",
-                    "BorderWidth": 1.0
-                }
             }
-        },
-        {
+	},
+	{
             "Name": "Valence",
-            "Schema": {
-                "$type": "Microsoft.Psi.Data.Annotations.FiniteAnnotationSchema`1[[System.String, mscorlib]], Microsoft.Psi.Data",
-                "Name": "ValenceSchema",
-                "IsFiniteAnnotationSchema": true,
+            "Description": "The valence of the utterance",
+            "ValueSchema": {
+                "$type": "Microsoft.Psi.Data.Annotations.EnumerableAnnotationValueSchema`1[[System.String, mscorlib]], Microsoft.Psi.Data",
                 "DefaultValue": "Neutral",
-                "Metadata": {
-                    "BorderColor": "LightGray",
-                    "FillColor": "DarkGray",
-                    "TextColor": "White",
-                    "BorderWidth": 1.0
+                "PossibleValues": [{
+                    "Value": "Negative",
+                    "FillColor": "Blue",
+                    "TextColor": "White"
                 },
-                "SchemaValues": [{
-                        "Value": "Negative"
-                    },
-                    {
-                        "Value": "Neutral"
-                    },
-                    {
-                        "Value": "Positive",
-                        "Metadata": {
-                            "BorderColor": "Red",
-                            "FillColor": "Red",
-                            "TextColor": "White",
-                            "BorderWidth": 1.0
-                        }
-                    }
+                {
+                    "Value": "Neutral",
+                    "FillColor": "DarkGray",
+                    "TextColor": "White"
+                },
+                {
+                    "Value": "Positive",
+                    "FillColor": "Red",
+                    "TextColor": "White"
+                }
                 ]
-            }
-        }
-    ]
+                }
+        },
+	]
+    }
 }
 ```
 
-When PsiStudio starts up, it scans a subfolder of the Windows _MyDocuments_ special folder (usually located in `c:\Users\<User>\Documents\PsiStudio\AnnotationDefinitions`) for annotation definition files, i.e. files with the `.pad` extension, and will automatically load into memory any that it finds.  If you've previously run PsiStudio at least once then this directory will already exist, but if not you should create it now.
+Notice that in this case the _$type_ property for an enumerable annotation schema must derive from `Microsoft.Psi.Data.Annotations.EnumerableAnnotationValueSchema<T>`, and in this case our schema is of type `Microsoft.Psi.Data.Annotations.EnumerableAnnotationValueSchema<string>`.
 
-Next, paste the above annotation definition into a text editor such as _Notepad_ and save the file to the above directory with the filename `TestDefinition.pad`.
+Most importantly, the _PossibleValues_ array defines all the possible values for an instance of an enumerable annotation schema. An instance of this value schema may only take on one of the values defined by this array. In the example above we have three possible (or valid) values; _Negative_, _Neutral_, and _Positive_. Note also that we have defined the color scheme for each of these values in the same way as we did before.
 
-Since PsiStudio only scans this directory at startup, if you already have PsiStudio running you should shut it down and restart so that this annotation definition is loaded.
+<a name="AnnotationSchemaFiles"></a>
+
+## 4. Loading Annotation Schema Files
+
+When PsiStudio starts up, it scans a subfolder of the Windows _MyDocuments_ special folder (usually located in `c:\Users\<User>\Documents\PsiStudio\AnnotationSchemas`) for annotation schema files (like the one above). Specifically, it looks for files with the extension `.schema.json`, and it will  automatically load into memory any such annotation schema file that it finds. If you've previously run PsiStudio at least once then this directory will already exist, but if not you should create it now.
+
+Next, copy and paste the above annotation schema into a text editor such as _Notepad_ and save the file to the above directory with the filename `TestDefinition.schema.json`. Since PsiStudio only scans this directory at startup, if you already have PsiStudio running you should shut it down and restart so that this annotation schema is loaded.
+
+Currently, automatic loading from the `c:\Users\<User>\Documents\PsiStudio\AnnotationSchemas` folder is the only mechanism for loading annotation schemas in PsiStudio. In the future, we plan to extend this by allowing creating and editing annotation schemas directly via the UI.
 
 <a name="CreatingAnAnnotationStream"></a>
 
@@ -217,7 +146,7 @@ To add a time interval annotation, we first create a selection that will define 
 
 ![Annotations (selection region)](Annotations.SelectionRegion.PNG)
 
-Now, in the timeline panel that contains the empty annotations stream, right click somewhere within the selection region and from the context menu select _Add Annotation_. A new annotation will be created between the start and end markers, with the default values in each track as specified by the schema.
+Now, in the timeline panel that contains the empty annotations stream, right click somewhere within the selection region and from the context menu select _Add Annotation_. A new annotation will be created between the start and end markers, with the default values for each attribute as specified by the schema.
 
 Repeat the above steps a couple more times to create several annotations. Your stream should now look like the image below.
 
@@ -229,11 +158,11 @@ If you wish to set the start and end times of your annotations exactly on corres
 
 ### 6.2 Editing Annotations
 
-Currently all of our annotations have a _Transcript_ value of `Hello World` and a _Valence_ value of `Neutral`, so we need to start setting the correct values. Click on one of the annotations and its properties will be displayed in the _Properties_ tab on the right. Notice that the _StartTime_ and _EndTime_ properties are displayed for the annotation as well as the current values for each track. Recall that the _Transcript_ track is an unrestricted string annotation, so its value can be edited via a simple textbox. Changing the text of this property will be immediately reflected in the annotation itself. The _Valence_ property, however, is a finite annotation, so it is rendered as a dropdown combobox. If you click on the current value you can select the appropriate value from the list of possible values in the dropdown. Recall also that we used a custom _Metadata_ scheme for the `Positive` value of _Valence_, and setting the value to positive results in that track of the annotation instance taking on this color scheme. You can also right-click directly on an annotation and set the value from the resulting context menu.
+Currently all of our annotations have a _Transcript_ value of `Hello World` and a _Valence_ value of `Neutral`, so we need to start setting the correct values. Click on one of the annotations and its properties will be displayed in the _Properties_ tab on the right. Notice that the _StartTime_ and _EndTime_ properties are displayed for the annotation as well as the current values for each track. Recall that the _Transcript_ track is an unrestricted string annotation, so its value can be edited via a simple textbox. Changing the text of this property will be immediately reflected in the annotation itself. The _Valence_ property, however, has an enumerable annotation value schema, so it is rendered as a dropdown combobox. If you click on the current value you can select the appropriate value from the list of possible values in the dropdown.
 
 ![Annotations (annotation values)](Annotations.Values.PNG)
 
-You can also adjust the start or end time of a time interval annotation after you have created it. Hover the mouse over one of the edges of the annotation and the mouse cursor will change to indicate the annotation instance can be resized. You can then click and drag the edge of the annotation to a new time (if the cursor is set to snap to the messages in a certain stream, it will do so throughout moving and adjusting the edge of the annotation). Time interval annotations are constrained to be non-overlapping, so you can drag the edge of an annotation instance no further than the edge of an adjacent annotation instance.
+You can also adjust the start or end time of a time interval annotation after you have created it. Hover the mouse over one of the edges of the annotation and the mouse cursor will change to indicate the annotation instance can be resized. You can then click and drag the edge of the annotation to a new time (if the cursor is set to snap to the messages in a certain stream, it will do so throughout moving and adjusting the edge of the annotation). Note that you can drag the edge of an annotation instance no further than the edge of an adjacent annotation instance.
 
 ![Annotations (drag annotation edge)](Annotations.DragAnnotationEdge.PNG)
 
@@ -247,7 +176,7 @@ To delete an annotation, right-click on it and select _Delete Annotation_ from t
 
 ## 7. Saving Changes
 
-If you have made any changes to an annotation stream, then in the _Datasets_ tab an asterisk will appear next to the annotation stream that was editied, and also next to the partition that contains the annotation stream that was edited to denote that there are unsaved changes. Recall that the partition represents the physical store on disk, so the partition name is decorated with an asterisk to indicate that the entire store will be rewritten when you save.
+If you have made any changes to an annotation stream, then in the _Datasets_ tab an asterisk will appear next to the annotation stream that was edited, and also next to the partition that contains the annotation stream that was edited to denote that there are unsaved changes. Recall that the partition represents the physical store on disk, so the partition name is decorated with an asterisk to indicate that the entire store will be rewritten when you save.
 
 ![Annotations (unsaved changes)](Annotations.UnsavedChanges.PNG)
 

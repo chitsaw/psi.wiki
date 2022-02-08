@@ -21,13 +21,14 @@ The table below contains the list of \psi components that are available in the c
 | __FFMPEGMediaSource__ <br> Microsoft.Psi.Media | Component that streams video and audio from an MPEG file | No | Yes | 
 | __MediaSource__ <br> Microsoft.Psi.Media | Component that streams video and audio from a media file | X64 | No |
 | __WaveFileAudioSource__ <br> Microsoft.Psi.Audio | Component that streams audio from a WAVE file | AnyCPU | Yes |
+| __WaveStreamSampleSource__ <br> Microsoft.Psi.Audio | Component that streams audio from a System.IO.Stream when triggered by a boolean input stream. | AnyCPU | Yes |
 | __File writers__ | | | |
 | __WaveFileWriter__ <br> Microsoft.Psi.Audio | Component that writes an audio stream into a WAVE file | AnyCPU | Yes |
 | __MPEG4Writer__ <br> Microsoft.Psi.Media | Component that writes video and audio streams into an MPEG-4 file | X64 | No |
 | <h3>Imaging</h3> | | | |
 | __DepthImageEncoder__ <br> Microsoft.Psi.Imaging | Component that encodes a depth image using a specified encoder (e.g. PNG) | AnyCPU | Yes |
-| __ImageEncoder__ <br> Microsoft.Psi.Imaging | Component that encodes an image using a specified encoder (e.g. JPEG, PNG) | AnyCPU | Yes |
-| __DepthImageDecoder__ <br> Microsoft.Psi.Imaging | Component that decodes a depth image using a specified decoder (e.g. JPEG, PNG) | AnyCPU | Yes |
+| __ImageEncoder__ <br> Microsoft.Psi.Imaging | Component that encodes an image using a specified encoder (e.g. JPEG, PNG, GZip) | AnyCPU | Yes |
+| __DepthImageDecoder__ <br> Microsoft.Psi.Imaging | Component that decodes a depth image using a specified decoder (e.g. JPEG, PNG, GZip) | AnyCPU | Yes |
 | __ImageDecoder__ <br> Microsoft.Psi.Imaging | Component that decodes an image using a specified decoder (e.g. JPEG, PNG) | AnyCPU | Yes |
 | __ImageTransformer__ <br> Microsoft.Psi.Imaging | Component that transforms an image given a specified transformer | AnyCPU | Yes |
 | <h3>Vision</h3> | | | |
@@ -45,8 +46,8 @@ The table below contains the list of \psi components that are available in the c
 | __SimpleVoiceActivityDetector__ <br> Microsoft.Psi.Speech | Component that performs voice activity detection via a simple heuristic using the energy in the audio stream | AnyCPU | Yes |
 | __SystemSpeechRecognizer__ <br> Microsoft.Psi.Speech | Component that performs speech recognition using the desktop speech recognition engine from `System.Speech`. | AnyCPU | No | 
 | __SystemSpeechIntentDetector__ <br> Microsoft.Psi.Speech | Component that performs grammar-based intent detection using the desktop speech recognition engine from `System.Speech`. | AnyCPU | No |
-| __MicrosoftSpeechRecognizer__ <br> Microsoft.Psi.MicrosoftSpeech | Component that performs speech recognition using the Microsoft Speech Platform SDK. | AnyCPU | No |
-| __MicrosoftSpeechIntentDetector__ <br> Microsoft.Psi.MicrosoftSpeech | Component that performs grammar-based intent detection using the speech recognition engine from the Microsoft Speech Platform SDK. | AnyCPU | No |
+| __MicrosoftSpeechRecognizer__ <br> Microsoft.Psi.MicrosoftSpeech | <div style="color:red;font-weight:bold">[DEPRECATED]</div> Component that performs speech recognition using the Microsoft Speech Platform SDK. | AnyCPU | No |
+| __MicrosoftSpeechIntentDetector__ <br> Microsoft.Psi.MicrosoftSpeech | <div style="color:red;font-weight:bold">[DEPRECATED]</div> Component that performs grammar-based intent detection using the speech recognition engine from the Microsoft Speech Platform SDK. | AnyCPU | No |
 | __AzureSpeechRecognizer__ <br> Microsoft.Psi.CognitiveServices.Speech | Component that performs speech recognition using the [Microsoft Cognitive Services Speech to Text Service](https://azure.microsoft.com/en-us/services/cognitive-services/speech/). | AnyCPU | Yes |
 | __LUISIntentDetector__ <br> Microsoft.Psi.CognitiveServices.Language | Component that performs intent detection and entity extraction using the [Microsoft Cognitive Services LUIS API](https://www.luis.ai/). | AnyCPU | Yes |
 | __PersonalityChat__ <br> Microsoft.Psi.CognitiveServices.Language | Component that generates dialogue responses to textual inputs using the [Microsoft Cognitive Services Personality Chat API](https://labs.cognitive.microsoft.com/en-us/project-personality-chat). | AnyCPU | Yes |
@@ -56,7 +57,35 @@ The table below contains the list of \psi components that are available in the c
 | <h3>Output</h3> | | | |
 | __AudioPlayer__ <br> Microsoft.Psi.Audio | Component that plays back an audio stream to an output device such as the speakers. | AnyCPU | Yes |
 | __SystemSpeechSynthesizer__ <br> Microsoft.Psi.Speech | Component that performs speech synthesis via the desktop speech synthesis engine from `System.Speech`. | AnyCPU | No |
-
+| <h3>Remoting</h3>| | | |
+| __RemoteExporter__ <br> Microsoft.Psi.Remoting | Component that acts as an exporter for remoting streams over a network transport. | AnyCPU | Yes |
+| __RemoteImporter__ <br> Microsoft.Psi.Remoting | Component that acts as an importer for remoting streams over a network transport. | AnyCPU | Yes |
+| __RemoteClockExporter__ <br> Microsoft.Psi.Remoting | Component that exports pipeline clock information over TCP to enable synchronization. | AnyCPU | Yes |
+| __RemoteClockImporter__ <br> Microsoft.Psi.Remoting | Component that imports pipeline clock information over TCP to enable synchronization. | AnyCPU | Yes |
+| <h3>Interop</h3>| | | |
+| __FileWriter__ <br> Microsoft.Psi.Interop | Component that writes persisted files. | AnyCPU | Yes |
+| __FileSource__ <br> Microsoft.Psi.Interop | Component that reads persisted files. | AnyCPU | Yes |
+| __NetMQWriter__ <br> Microsoft.Psi.Interop | Component that publishes to NetMQ (ZeroMQ) topics. | AnyCPU | Yes |
+| __NetMQSource__ <br> Microsoft.Psi.Interop | Component that subscribes to NetMQ (ZeroMQ) topics. | AnyCPU | Yes |
+| __TcpWriter__ <br> Microsoft.Psi.Interop | Component that serializes and writes messages to a remote server over TCP. | AnyCPU | Yes |
+| __TcpSource__ <br> Microsoft.Psi.Interop | Component that reads and deserializes from a remote server over TCP. | AnyCPU | Yes |
+| <h3>Mixed Reality</h3>| | | |
+| __PhotoVideoCamera__ <br> Microsoft.Psi.MixedReality | Component that captures and streams RGB images from the mixed reality device's PV (photo-video) camera. | UWP | No |
+| __DepthCamera__ <br> Microsoft.Psi.MixedReality | Component that captures and streams depth images from the mixed reality device's depth camera. | UWP | No |
+| __Gyroscope__ <br> Microsoft.Psi.MixedReality | Component that captures and streams a mixed reality device's gyroscope data. | UWP | No |
+| __Accelerometer__ <br> Microsoft.Psi.MixedReality | Component that captures and streams a mixed reality device's accelerometer data. | UWP | No |
+| __Magnetometer__ <br> Microsoft.Psi.MixedReality | Component that captures and streams a mixed reality device's magnetometer data. | UWP | No |
+| __VisibleLightCamera__ <br> Microsoft.Psi.MixedReality | Component that captures and streams grayscale images from the mixed reality device's visible light cameras. | UWP | No |
+| __SceneUnderstanding__ <br> Microsoft.Psi.MixedReality | Component that captures and streams [Scene Understanding](https://docs.microsoft.com/en-us/windows/mixed-reality/design/scene-understanding) information. | UWP | No |
+| __Microphone__ <br> Microsoft.Psi.MixedReality | Component that captures and streams audio from the mixed reality device's microphone. | AnyCPU | No |
+| __HeadSensor__ <br> Microsoft.Psi.MixedReality | Component that tracks the user's head pose. | AnyCPU | No |
+| __EyesSensor__ <br> Microsoft.Psi.MixedReality | Component that tracks the user's eye gaze. | AnyCPU | No |
+| __HandsSensor__ <br> Microsoft.Psi.MixedReality | Component that tracks the user's hand poses. | AnyCPU | No |
+| __Handle__ <br> Microsoft.Psi.MixedReality | Component that implements a moveable StereoKit UI handle. | AnyCPU | No |
+| __SpatialSound__ <br> Microsoft.Psi.MixedReality | Component that renders audio at a particular 3D location. | AnyCPU | No |
+| __MeshStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders a single mesh using StereoKit. | AnyCPU | No |
+| __MeshesStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders a collection of meshes using StereoKit. | AnyCPU | No |
+| __RectanglesStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders a collection of rectangles as meshes using StereoKit. | AnyCPU | No |
 
 <a name="ThirdParty"></a>
 

@@ -10,6 +10,7 @@ Basic audio capabilities are provided by the following components in the `Micros
 - `AudioPlayer` - Plays back audio on an audio playback device.
 - `AudioResampler` - Resamples an audio stream (Windows only).
 - `WaveFileAudioSource` - Reads audio from a wave file.
+- `WaveStreamSampleSource` - Reads audio in WAVE format from a `System.IO.Stream` and emits when triggered by a boolean input signal.
 - `WaveFileWriter` - Writes an audio stream to a wave file.
 
 In Platform for Situated Intelligence, audio is generally handled and passed between components via streams of type `AudioBuffer`. An `AudioBuffer` contains a single buffer of raw audio data along its associated format information in a `WaveFormat` or `WaveFormatEx` object.

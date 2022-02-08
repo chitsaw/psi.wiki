@@ -206,7 +206,7 @@ var squared = nullableIntStream.NullableSelect(x => x * x);
 
 will generated a corresponding stream of squared values, but when the input messages are null, a corresponding null message appears on the `squared` result stream.
 
-## `First`
+## `First` and `Last`
 
 The `First` operator selects the first message, or a specified count of messages from the beginning of a stream. For instance, in the example below:
 
@@ -216,6 +216,8 @@ var firstThree = myStream.First(3);
 ```
 
 the resulting `first` stream contains only a single message (the first message from `myStream`), whereas `firstThree` contains the first three messages from `myStream`.
+
+Similarly, the `Last` operator selects the last message, or a specified count of messages from the end of the stream. Notice that in this case, the message(s) are only output once the stream is closed (since only at that point can the last message be correctly identified.)
 
 ## `Item1`, `Item2` and `Flip`
 
@@ -288,6 +290,7 @@ Most stream operators discussed above accept as an optional parameter a [deliver
 | `ToObservable` | Constructs an `IObservable` from a stream. | 
 | `NullableSelect` | Similar to `Select`, but handles nullable types, allowing pass-through of null values. | 
 | `First` | Gets the first message (or first n messages) in a stream. |
+| `Last` | Gets the last message (or last n messages) in a stream. |
 | `Item1`, `Item2` | Generates a stream of sub-items from a stream of tuples. |
 | `Flip` | Flips the items in a stream of tuple. |
 | `Name` | Names a stream. |

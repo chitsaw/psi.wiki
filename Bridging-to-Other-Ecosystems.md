@@ -368,6 +368,8 @@ These components are `IConsumer<T>` and simply push to a message queue or are `I
 
 ### ZeroMQ/NetMQ
 
+Note: The `NetMQWriter` and `NetMQSource` components below rely on TCP sockets, and all communication happens in the clear. These communication channels are not secure, and the user must ensure the security of the network as appropriate.
+
 An implementation for ZeroMQ (calleg NetMQ for .NET) is provided. These components are configured with a URI, a topic name and an `IFormatSerializer`.
 
 As in the above examples, a stream of messages of any type may be piped to a `NetMQWriter` and data from "outside" may be consumed by `NetMQReader`. These will be serialized and sent to the queue for consumption outside of \\psi.
@@ -380,3 +382,7 @@ By default the writer component has a single `In` receiver which sends to the to
 
 The [PsiStoreTool](https://github.com/Microsoft/psi/tree/master/Sources/Tools/PsiStoreTool) exposes the above facilities as a command-line tool. It may be used to explore available streams in a store, convert [to other formats (MessagePack, JSON, CSV)](https://github.com/Microsoft/psi/tree/master/Sources/Runtime/Microsoft.Psi.Interop/Format/Readme.md)
 and [persist to disk or send over a message queue](https://github.com/Microsoft/psi/tree/master/Sources/Runtime/Microsoft.Psi.Interop/Transport/Readme.md) for consumption by other platforms and languages.
+
+## Rendezvous
+
+Configuration of a distributed \psi system, using a mixture of ZeroMQ, Remoting, etc. can become difficult. There is a basic [Rendezvous system](Rendezvous-System) available, allowing endpoints to advertise themselves to facilitate discovery at runtime.

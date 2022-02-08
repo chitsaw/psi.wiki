@@ -3,6 +3,8 @@ Generally a long-running ROS system is integrated into a \\psi application by co
 
 A further discussion of interoperating with ROS and a walkthrough of the below Turtle Sample was [presented and recorded here](https://www.youtube.com/watch?v=7Wh4Xr1Bazg&t=4911s) during the [April 2021 Platform for Situated Intelligence workshop](https://www.microsoft.com/en-us/research/event/psi-workshop/#!agenda).
 
+Note: The `RosNode.Node` and related `IPublisher`/`ISubscriber` as well as the `ParamClient` rely on TCP sockets, and all communication happens in the clear. These communication channels are not secure, and the user must ensure the security of the network as appropriate.
+
 ## Samples
 
 After reading about the ROS bridge, the sample applications are a great way to understand how to integrate with \\psi.

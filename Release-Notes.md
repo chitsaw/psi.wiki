@@ -1,5 +1,133 @@
 For changes in the Github repository since the last release [see here](Changes-Since-Last-Release).
 
+## __2022/02/08: Beta-release, version 0.16.92.1__
+
+### __Overview__:
+
+This release includes additional \\psi libraries and components for writing \\psi mixed-reality applications for HoloLens 2, new types and operators for representing and dealing with various spatial geometric objects, numerous updates and fixes to Platform for Situated Intelligence Studio (from updates to user interface to new and updated visualizers and support for multi-track temporal annotations), a few updates to some of the stream operators in the \psi runtime, as well as a number of other component fixes and updates. The changes are described in more detail below.
+
+### __Mixed Reality__
+
+Platform for Situated Intelligence now supports the development of mixed reality applications. This release includes several components for accessing and processing the rich multimodal sensor streams (such as head tracking, hand tracking, gaze tracking, RGB and depth cameras, IMU, etc.) as well as example \\psi components for rendering output on the device. For now, only the HoloLens 2 device has been tested and is supported, but in theory, it should be possible (with perhaps a little extra effort) to target other mixed reality platforms such as Oculus Quest, Windows Mixed Reality, Oculus Desktop, SteamVR, etc. Integration between \\psi and the HoloLens 2 is enabled by two primary underlying technologies: [Research Mode](https://docs.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/research-mode) and [StereoKit](https://stereokit.net/).
+
+### __Spatial Euclidean Representations__
+
+This release includes a new project and namespace: `Microsoft.Psi.Spatial.Euclidean`, which extends the set of types available in [MathNet.Spatial.Euclidean]( https://spatial.mathdotnet.com/api/MathNet.Spatial.Euclidean/index.htm). New classes and operators allow for representing, manipulating, and visualizing streams of 3D rectangles, boxes, point clouds, meshes, velocities, and more.
+
+### __Changes to Visualization and Platform for Situated Intelligence Studio__
+
+The updates to visualization and PsiStudio include support for multi-track annotations, improvements to the user interface, new visualizers and adapters, updates to existing visualizers, some updates and code refactoring in the visualization infrastructure, as well as bug fixes and performance improvements. 
+
+* Support for multi-track annotations:
+	- Added support for manually constructing overlapping time-segment annotations in a single annotation stream. Context menus have changed on annotation stream visualizations to support creation of annotations on multiple tracks. This is a __BREAKING CHANGE__ with respect to the definition of annotation schemas and the data types involved in persisting annotations.
+
+* Updates and improvements in the user interface:
+    - Added support for Dataset auto-save in PsiStudio -- [see this pull request]( https://github.com/Microsoft/psi/pull/168).
+    - Added support in PsiStudio to automatically open the last loaded dataset on startup. This is configured with a settings option. Users can now toggle both this option and the option to autosave datasets from the PsiStudio File menu.
+    - Added shortcut buttons on panels for showing/hiding them.
+    - 2D visualizers can now be zoomed into using the mouse wheel. Users can pan the visualizer by dragging the mouse with the right mouse button down. 
+    - Users can now set a _Threshold Value_ on Timeline Panels such that any values either above or below this threshold is highlighted to make it easier to find areas in the data that may require further scrutiny.
+    - Added support for displaying throughput statistics (per hour, min, sec.) in dataset / session / partition / streams tree.
+    - Added new properties on 3D visualization panels. These include whether to zoom/rotate around the mouse point (which is now the default mode), the zoom and rotation sensitivity, as well as the options to display various info for the viewport, such as FPS, number of triangles, coordinate system, view cube, etc.
+    - Added support for deleting layouts from the layout toolbar.
+    - When attempting to save a layout under a name that already exists, an option to overwrite or cancel is now presented (rather than just an error message).
+    - Updated the mechanism by which PsiStudio detects live stores.
+    - Added ability to set the cursor epsilon on instant visualizers directly from the visualizer context menu.
+    - Added visualizer context menu option to copy the cursor time to clipboard.
+
+
+* New visualizers and adapters:
+    - Added a new 3D visualizer for displaying text in a 3D location.
+    - Added an instant visualizer for `IFormattable` objects that allows to specify the format string as a property and renders the object as text. 
+    - Added `MathNetPoint2D` and `NullablePoint2D` to scatter plot stream adapter for visualization.
+    - Added support for _XY_ panels and _Canvas_ panels. The former can include visualization objects that display (x,y) data, such as the scatter plot visualizer, whereas the second can include visualization objects that display any data on a flat canvas without axes, such as the text visualizer.
+    - Added better support for visualizing booleans and series of booleans, i.e., `Dictionary<Key, bool>`, via plot visualizer.
+
+
+* Updates to existing visualizers:
+    - Added support for font size and border thickness in billboard visualizer.
+    - Added support for XY charts in `Microsoft.Psi.LiveCharts.Visualization`.
+    - Added support for visualizing 3D graphs based on a specified node visual 3D and edge visual 3D via `ModelVisual3DGraphVisualizationObject`.
+    - Added support for displaying lossy delivery policies as dotted in the pipeline diagnostics visualizer (enabled by default).
+    - Changed delivery policy highlight in pipeline visualizer to use transparency rather than color.
+    - Updated edge labels in pipeline visualizer to use the heatmap color when using heatmap statistics. Updated default heatmap statistics to "none".
+    - Added scroll bar capabilities for the text and `IFormattable` visualizers.
+    - Added support for visualizing images in `RGB_24bpp` format -- [see this pull request](https://github.com/microsoft/psi/pull/171).
+    - Added support for displaying (as a readonly property) the value of the pixel under mouse in the depth image visualizer.
+    - Added support for controlling the range mode via context menu on the depth image visualizer.
+
+
+* Updates to visualization infrastructure:
+    - Refactored 2D visualization panels into two types: `XYVisualizationPanel` (which supports visualizers that present XY data) and `CanvasVisualizationPanel` (which supports 2D visualizers that do not present XY data).
+    - Systematized and refactored base classes for collections of 3D visualization objects.
+    - Systematized and expanded support for batch processing tasks to allow for task parameterization and parameter validation.
+    - Added support for creating visualizers for interface types.
+    - Enabled visualizers derived from `StreamIntervalVisualizationObject` to specify which data interval should be read in (by overriding a virtual `GetTimeInterval()` method.)
+
+
+* Bug fixes and performance improvements:
+    - Fixed a bug that crashed CartesianChartVisualizationObject.
+    - Improved performance on point cloud visualizer by using the camera space mapping matrix.
+    - Small fix in diagnostics viz to display `Fuse` components with a "+", like `Join`.
+    - Changed and fixed some problems in approach for reordering panels in the visualization container. To reorder panels, left-click the handle that appears at the left edge of the panel and drag up or down. Left-click and drag elsewhere in timeline panels now only moves the timeline.
+
+### __Changes to Runtime__
+* Added `Last()` and `Last(count)` stream operators, as well as support on `Processor` component for an optional action to execute when the input stream closes. 
+* Refactored the `Interpolator<TIn,TOut>` class hierarchy to allow for implicit operator conversions from `RelativeTimeInterval` and `TimeSpan` to `Interpolator<T>`. This allows for these conversions to be used in `Fuse()` operator calls, not just `Join()`.
+* Systematized the vector join operations (in the process removed the sparse vector join operator).
+* Added `RemoteClockExporter`/`RemoteClockImporter` components to allow for synchronizing a local pipeline clock with a pipeline running on a remote machine (by exchanging clock information and applying a local offset).
+* Added `IsClearRequired` to `ISerializer<T>` interface.
+* Updates to `PipelineDiagnostics` data structure; these updates constitute a __BREAKING CHANGE__ for serialization of pipeline diagnostics.
+
+### __Changes to Imaging__
+
+* __BREAKING CHANGE__: Renamed `ToPixelFormat()` stream operator to `Convert()`.
+* __BREAKING CHANGE__: Removed `ToGray()` stream operator - use the `Convert()` operator instead.
+* Added `FromFile()` and `Save()` methods to `Image` class.
+* Added `Convolve()` operator (for now only for grayscale images)
+* Added support for clipping the crop region to image boundaries during `Crop()` operations.
+* Added `SetBuffer()` methods to the `EncodedImage` and `EncodedDepthImage` classes.
+* Added additional image [drawing methods and operators](https://github.com/microsoft/psi/commit/a0c174e7ea90ae358ac80dd9fd31fd766cd107f7), including `DrawText()`, `FillRectangle()`, and `FillCircle()`.
+* Additional image drawing operators -- [see this pull request]( https://github.com/microsoft/psi/pull/130).
+* Depth images now support encoding/decoding via the TIFF compression format -- [see this pull request]( https://github.com/microsoft/psi/pull/180).
+* Added `ImageToGZipStreamEncoder` component and `EncodeGZip()` stream operator to support GZip compression for `Shared<Image>`
+
+### __Changes to Audio__
+* Added a `WaveStreamSampleSource` component that can produce on-demand an audio sample specified by a `System.IO.Stream`.
+
+### __Changes to Calibration__
+* Implemented `IEquatable` interface on `CameraIntrinsics` and added `GetCameraSpaceMapping` method that returns a mapping matrix that can be used to quickly transform depth value pixels into 3D space.
+* Renamed some of the members of `ICameraCalibration`: `ToPixelSpace()` -> `GetPixelPosition()`, `ToCameraSpace()` -> `GetCameraSpacePosition()`, `GetCameraSpaceMapping()` -> `GetPixelToCameraSpaceMapping()`, `DistortPoint()` -> `TryDistortPoint()`, `UndistortPoint()` -> `TryUndistortPoint()`
+* `CameraIntrinsics.GetPixelPosition()` now returns a `Point2D?` which is `null` if the pixel is outside the field of view of the camera (unless optional argument `nullIfOutsideFieldOfView=false`).
+* `DepthDeviceCalibrationInfo.ToColorSpace()` renamed to `GetPixelPosition()` and now returns a nullable `Point2D?` which is `null` if the pixel is outside the field of view of the camera (unless optional argument `nullIfOutsideFieldOfView=false`).
+* Added `CameraIntrinsics.TryGetPixelPosition()` and `DepthDeviceCalibrationInfo.TryGetPixelPosition()`.
+* Added a `DepthPixelSemantics` field which indicates whether the depth values represent distance from camera to point, or distance from camera to the camera-axis-perpendicular plane containing the point.
+* Added methods in `CalibrationExtensions.cs` for calibrating a camera from sets of 2D image points and corresponding 3D points (intrinsics and/or extrinsics). Previous `ComputeCameraIntrinscs()` methods are now called `CreateCameraIntrinsics()`.
+
+### __Changes to Data Processing and Datasets__
+* Added support for defining configurable batch processing tasks via classes that derive from `BatchProcessingTask<TBatchProcessingTaskConfiguration>`.
+* Renamed `SessionImporter.HasStream()` to `SessionImporter.Contains()` for consistency with other APIs.
+* Removed `UseRelativePaths` property from `Dataset` class -- [see this pull request](https://github.com/microsoft/psi/pull/201).
+
+### __Changes to Interop__
+
+* Added `RemoteClockImporter` and `RemoteClockExporter` components to synchronize pipeline clocks between \psi pipelines running on different machines.
+* Added `TcpWriter` and `TcpSource` components to `Microsoft.Psi.Interop` allowing for primitive transport over TCP using existing format providers (e.g. JSON, MessagePack) or using custom implementations of `IFormatSerialize`/`IFormatDeserialize`
+* Added [Rendezvous system](Rendezvous-System) by which \psi apps may publish and discover available `NetMQWriter`/`TcpWriter`/`RemoteExporter`/`RemoteClockExporter` endpoints and available streams.
+
+### __Changes to ONNX__
+
+* In `ImageNetModelRunnerOutputParser` class, removed the `GetPredictions()` method and added instead a `GetLabeledPredictions()` method that returns all labeled predictions, and a `GetTopNLabeledPredictions()` method that returns the top-n labeled predictions.
+
+### __Simple Filtering Operators__
+
+A new project and namespace: `Microsoft.Psi.Filters`, contains some simple initial filters that operate over streams of doubles. It currently contains the following filters: Low-pass (MathNet), High-pass (MathNet), Band-pass (MathNet), Band-stop (MathNet), Denoise (MathNet), OneEuro.
+
+### __Deprecation of `Microsoft.Psi.MicrosoftSpeech`__
+
+* The `Microsoft.Psi.MicrosoftSpeech.Windows` library has been deprecated as of this release. Existing users should migrate to the `SystemSpeechRecognizer` component available in the `Microsoft.Psi.Speech.Windows` project.
+
+
 ## __2021/04/23: Beta-release, version 0.15.49.1__
 
 ### __Overview__:

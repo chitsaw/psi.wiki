@@ -1,0 +1,159 @@
+Platform for Situated Intelligence supports the development of mixed reality applications, from processing the rich multimodal sensor streams to rendering output on the device. For now, only the HoloLens 2 device has been tested and is supported, but in theory, it should be possible (with perhaps a little extra effort) to target other mixed reality platforms such as Oculus Quest, Windows Mixed Reality, Oculus Desktop, SteamVR, etc.
+
+## Underlying Technologies
+
+Integration between \\psi and the HoloLens 2 is enabled by two primary underlying technologies: [Research Mode](https://docs.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/research-mode) and [StereoKit](https://stereokit.net/).
+
+### Research Mode
+
+[Research Mode](https://docs.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/research-mode) provides access to the visible light and depth cameras (including both depth and IR images), and IMU sensors. As its name suggests, this functionality is meant for developing research applications and prototypes not intended for deployment, and there are no assurances that Research Mode or equivalent functionality is going to be supported in future hardware or OS updates. The same holds true for applications developed with \\psi using Research Mode. A GitHub repository of samples demonstrating how to use Research Mode (outside of \\psi) can be found [here](https://github.com/microsoft/HoloLens2ForCV).
+
+Research Mode functionality is provided for \\psi applications via the `HoloLens2ResearchMode` project, which wraps selected [HoloLens 2 Research Mode APIs](https://github.com/microsoft/HoloLens2ForCV/blob/main/Docs/ResearchMode-ApiDoc.pdf) in Windows Runtime classes. The generated Windows Runtime component may then be consumed by C# Universal Windows Platform (UWP) apps.
+
+### StereoKit
+
+[StereoKit](https://stereokit.net/) is an open source mixed reality library for building mixed-reality applications with .NET. It provides easy access to inputs like the user's head, hands, and eyes, and includes a large set of easy-to-use UI and rendering capabilities.
+
+## Prerequisites
+
+In addition to the basic prerequisites for [building the \\psi codebase](Building-the-Codebase), you will need to follow [these steps to install required mixed reality build tools](https://docs.microsoft.com/en-us/windows/mixed-reality/develop/install-the-tools). In particular, you will need to make sure you have the following installed in Visual Studio:
+* Workload:
+  * _Universal Windows Platform (UWP) development_
+* Individual components:
+  * _MSVC v142 - VS 2019 C++ ARM64 build tools (v14.27)_
+  * _C++ Universal Windows Platform support for v142 build tools (ARM64)_
+
+NOTE: Later on, Visual Studio may at some point prompt you to also install the _C++ (v142) Universal Windows Platform tools_. Go ahead and install them when prompted.
+
+### Enable Developer Mode and the Device Portal
+
+Follow [these steps](https://docs.microsoft.com/en-us/windows/mixed-reality/develop/platform-capabilities-and-apis/using-the-windows-device-portal) to enable Developer Mode and ensure you are able to use the Device Portal, as well as set yourself up for WIFI or USB access (USB is optional).
+
+You can then try to connect to the HoloLens 2 device over WiFi by using its IP address, and access the device portal. You will have to setup a username/password by requesting a PIN which will be displayed on the HoloLens 2.
+
+### Enable Research Mode
+
+Research Mode is required for accessing data from the IMU sensors, visible light cameras, and depth cameras (including IR). Follow [these steps](https://docs.microsoft.com/en-us/windows/mixed-reality/develop/platform-capabilities-and-apis/research-mode#enabling-research-mode-hololens-1st-gen-and-hololens-2) to enable research mode on the device.
+
+## Components
+
+The `Microsoft.Psi.MixedReality` namespace provides several components that expose the various HoloLens 2 sensors as \\psi streams. These input sources can then be utilized in any custom \\psi pipeline that comprises an application that can be run on the HoloLens 2 device itself. The namespace spans two projects/packages: `Microsoft.Psi.MixedReality` that targets `AnyCPU`, and `Microsoft.Psi.MixedReality.UniversalWindows` that targets `Arm` for `UWP` (note that \\psi does not currently support `Arm64` projects).
+
+The current set of source components provided includes:
+
+| Name | Description | Platform |
+| :--- | :---- | :-----: |
+| __PhotoVideoCamera__ | Component that captures and streams RGB images from the device's PV (photo-video) camera. | UWP |
+| __DepthCamera__ | Component that captures and streams depth images from the device's depth camera. | UWP |
+| __VisibleLightCamera__ | Component that captures and streams grayscale images from the device's visible light cameras. | UWP |
+| __Microphone__ | Component that captures and streams audio from the device's microphone. <br /> (Currently only supports 1-channel WAVE_FORMAT_IEEE_FLOAT at 48kHz) | AnyCPU |
+| __HeadSensor__ | Component that tracks the user's head pose. | AnyCPU |
+| __EyesSensor__ | Component that tracks the user's eye gaze. | AnyCPU |
+| __HandsSensor__ | Component that tracks the user's hand poses. | AnyCPU |
+| __Gyroscope__ | Component that captures and streams gyroscope data. | UWP |
+| __Accelerometer__ | Component that captures and streams accelerometer data. | UWP |
+| __Magnetometer__ | Component that captures and streams magnetometer data. | UWP |
+| __SceneUnderstanding__ | Component that captures and streams [Scene Understanding](https://docs.microsoft.com/en-us/windows/mixed-reality/design/scene-understanding) information. | UWP |
+
+The current set of output and rendering components provided includes:
+
+| Name | Description | Platform |
+| :--- | :---- | :-----: |
+| __SpatialSound__ | Component that renders audio at a particular 3D location. | AnyCPU |
+| __Handle__ | Component that implements a moveable StereoKit UI handle. | AnyCPU |
+| __MeshStereoKitRenderer__ | Component that renders a single mesh using StereoKit. | AnyCPU |
+| __MeshesStereoKitRenderer__ | Component that renders a collection of meshes using StereoKit. | AnyCPU |
+| __RectanglesStereoKitRenderer__ | Component that renders a collection of rectangles as meshes using StereoKit. | AnyCPU |
+
+## A Note About Coordinate Systems
+
+HoloLens assumes a different basis for its coordinate systems than \\psi does. In HoloLens, it is assumed that Forward=-Z, Right=X, and Up=Y:
+
+     Y
+     |   -Z
+     |  /
+     | /
+ 	 +-----> X
+
+As a reminder, in \\psi, the basis asssumption (as inherited from `MathNET`) is that Forward=X, Left=Y, and Up=Z:
+
+        	Z
+        	|   X
+        	|  /
+        	| /
+ 	 Y <----+
+
+In addition, StereoKit assumes by default a root coordinate system frame that is essentially the pose of the headset at the moment the application started running. However, it is useful to define a "world" coordinate system frame that is consistent across sessions of running your mixed reality application. To accomplish this, simply make sure to call
+```csharp
+await MixedReality.InitializeAsync();
+```
+at the beginning of your application. This call will generate a world spatial anchor that is persisted across sessions (if the app is being installed and run for the first time), or loads the world spatial anchor from memory if the app has already been installed and run before (simply uninstall the app on the HoloLens if you wish to create a new world spatial anchor from scratch).
+
+In the provided `Microsoft.Psi.MixedReality` sensor components, all coordinate system poses are *immediately* transformed (before being published on streams) into \\psi basis in world coordinates (using the world spatial anchor). Similarly, the provided StereoKit rendering components convert in the opposite direction (from \\psi world coordinates to HoloLens StereoKit coordinates) before actually performing the rendering using StereoKit. Several extension methods are provided to accomplish these coordinate system transformations. Using these methods in your own custom components will allow application developers to reason fully in the familiar \\psi coordinate system basis without worrying about the HoloLens basis or how the device happened to be posed at startup.
+
+## Example App
+
+Let's walk through a simple example of a mixed reality application using \\psi. In this example, we'll render a spinning virtual marker in the user's environment. The user can also grab the marker and move it to a new location. The project containing this example can be found in our [samples repository](https://github.com/microsoft/psi-samples).
+
+In `Program.cs`, create a main function with some boilerplate code at the top for initializing StereoKit and the world coordinate system:
+
+```csharp
+static async Task Main()
+{
+    if (!SK.Initialize(
+        new SKSettings
+        {
+            appName = "DemoApp",
+            assetsFolder = "Assets",
+        }))
+    {
+        throw new Exception("StereoKit failed to initialize.");
+    }
+
+    // Initialize MixedReality statics
+    await MixedReality.InitializeAsync();
+
+    ...
+}
+```
+
+Then, once we have initialized a \\psi pipeline (perhaps in response to a StereoKit UI event), we can instantiate and wire together components in the usual way.
+
+In this example, we will first instantiate a rendering component for the virtual marker (using a pre-loaded mesh file that is included in the sample). We want the marker to start out 1 meter forward and 30 centimeters below the world origin:
+
+```csharp
+// Instantiate the marker renderer (starting pose of 1 meter forward, 30cm down).
+var markerPose = new CoordinateSystem(new Point3D(1, 0, -0.3), UnitVector3D.XAxis, UnitVector3D.YAxis, UnitVector3D.ZAxis);
+var markerMesh = MeshStereoKitRenderer.MeshFromEmbeddedResource("HoloLensSamples.Assets.Marker.Marker.glb");
+var marker = new MeshStereoKitRenderer(pipeline, markerMesh, markerPose, new Vector3D(1, 1, 1), System.Drawing.Color.LightBlue);
+```
+
+Next we will instantiate a `Handle` component in the same position as the marker, and with bounds defined by the marker mesh. This handle can be grabbed by the user and moved around.
+
+```csharp
+// handle to move marker
+var handle = new Handle(
+    pipeline,
+    markerPose,
+    new Vector3D(markerMesh.Bounds.dimensions.x, markerMesh.Bounds.dimensions.x, markerMesh.Bounds.dimensions.y * 2));
+```
+
+Next we will use a `Generator` source component to generate a stream of rotations that will be used to slowly spin the marker.
+
+```csharp
+// slowly spin the marker
+var spin = Generators
+    .Range(pipeline, 0, int.MaxValue, TimeSpan.FromMilliseconds(10))
+    .Select(i => CoordinateSystem.Yaw(Angle.FromDegrees(i * 0.5)));
+```
+
+Finally, we will `Join` the spin rotation with the user-driven `Handle` movement, and pipe the final transformation to the marker mesh renderer's pose input receiver:
+
+```csharp
+// combine spinning with user-driven movement
+spin.Join(handle, RelativeTimeInterval.Infinite)
+    .Select(m => m.Item1.TransformBy(m.Item2))
+    .PipeTo(marker.PoseInput);
+```
+
+And that's it! This is but a simple example, but by bringing to bear all of the capabilities and affordances of \\psi, one can start to imagine many more interesting and complex applications that can be quickly developed for mixed reality scenarios. While this sample focused more on driving the output/rendering with \\psi, the infrastructure provides easy access to all of the sensor streams as well (see list of source components above) which can be processed, combined, and manipulated using the full power of the components and operators available in the \\psi framework. Have fun!
