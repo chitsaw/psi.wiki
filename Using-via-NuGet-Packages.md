@@ -8,3 +8,5 @@ __Choice of .NET Framework__. Platform for Situated Intelligence is build on .NE
 * If you are building a Windows-only application that needs to leverage features specific only to .NET Framework, make sure you configure your application to use .NET Framework 4.7.2 or above. 
 
 __Platform target__. Certain \\psi nuget packages work only on 64 bit configurations (see [\\psi NuGet packages list](List-of-NuGet-Packages)). If you plan to use one of these packages, you will need to configure the platform target for your application accordingly. You can change the platform target by going to right-clicking on the project, then _Properties_ -> _Build_ -> _Platform Target_ set from `AnyCPU` to `x64`.
+
+__NOTE__: While the Platform for Situated Intelligence source code and the `Microsoft.Psi.*` NuGet packages are available under an MIT license, our code and NuGet packages have dependencies on other NuGet packages. If you build an application using Platform for Situated Intelligence, please check the licensing requirements for all referenced NuGet packages in your solution.
