@@ -93,7 +93,7 @@ In the provided `Microsoft.Psi.MixedReality` sensor components, all coordinate s
 
 ## Example App
 
-Let's walk through a simple example of a mixed reality application using \\psi. In this example, we'll render a spinning virtual marker in the user's environment. The user can also grab the marker and move it to a new location. The project containing this example can be found in our [samples repository](https://github.com/microsoft/psi-samples).
+Let's walk through a simple example of a mixed reality application using \\psi. In this example, we'll render a spinning virtual marker in the user's environment. The user can also grab the marker and move it to a new location. The project containing this example will be made available shortly in the [samples repository](https://github.com/microsoft/psi-samples).
 
 In `Program.cs`, create a main function with some boilerplate code at the top for initializing StereoKit and the world coordinate system:
 
