@@ -8,7 +8,7 @@ __Tutorials__. Several [tutorials](Tutorials) are available to help you get star
 
 __Other Topics__. Several documents provide information about various specialized scenarios such as running distributed Platform for Situated Intelligence applications via [remoting](Remoting), [bridging to Python, JS, etc.](Interop), [shared objects and memory management](Shared-Objects), etc.
 
-__Samples__. Besides the tutorials and topics, it may be helpful to look through the set of [Samples](Samples) provided. While some of the samples address specialized topics such as how to leverage speech recognition components or how to bridge to ROS, reading them will give you more insight into programming with \\psi.
+__Samples__. Besides the tutorials and topics, it may be helpful to look through the set of [Samples](Samples) provided. While some of the samples address specialized topics such as how to leverage speech recognition components, how to bridge to ROS, or how to write HoloLens applications using \\psi, reading them will give you more insight into programming with \\psi.
 
 __Components__. Additional useful information regarding available packages and components can be found in the [NuGet packages list](List-of-NuGet-Packages) and in the [component list](List-of-Components) pages.
 The latter page also has pointers to other repositories by third parties containing other \psi components.
