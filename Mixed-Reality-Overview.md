@@ -2,13 +2,13 @@ Platform for Situated Intelligence supports the development of mixed reality app
 
 ## Underlying Technologies
 
-Integration between \\psi and the HoloLens 2 is enabled by two primary underlying technologies: [Research Mode](https://docs.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/research-mode) and [StereoKit](https://stereokit.net/).
+Integration between \\psi and the HoloLens 2 is enabled by Windows Runtime APIs, as well as [HoloLens Research Mode](https://docs.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/research-mode) and [StereoKit](https://stereokit.net/).
 
-### Research Mode
+### HoloLens Research Mode
 
-[Research Mode](https://docs.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/research-mode) provides access to the visible light and depth cameras (including both depth and IR images), and IMU sensors. As its name suggests, this functionality is meant for developing research applications and prototypes not intended for deployment, and there are no assurances that Research Mode or equivalent functionality is going to be supported in future hardware or OS updates. The same holds true for applications developed with \\psi using Research Mode. A GitHub repository of samples demonstrating how to use Research Mode (outside of \\psi) can be found [here](https://github.com/microsoft/HoloLens2ForCV).
+[HoloLens Research Mode](https://docs.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/research-mode) provides access to the visible light and depth cameras (including both depth and IR images), and IMU sensors. As its name suggests, this functionality is meant for developing research applications and prototypes not intended for deployment, and there are no assurances that Research Mode or equivalent functionality is going to be supported in future hardware or OS updates. The same holds true for applications developed with \\psi using Research Mode. A GitHub repository of samples demonstrating how to use Research Mode (outside of \\psi) can be found [here](https://github.com/microsoft/HoloLens2ForCV).
 
-Research Mode functionality is provided for \\psi applications via the `HoloLens2ResearchMode` project, which wraps selected [HoloLens 2 Research Mode APIs](https://github.com/microsoft/HoloLens2ForCV/blob/main/Docs/ResearchMode-ApiDoc.pdf) in Windows Runtime classes. The generated Windows Runtime component may then be consumed by C# Universal Windows Platform (UWP) apps.
+HoloLens Research Mode functionality is provided for \\psi applications via the `HoloLens2ResearchMode` project, which wraps selected [HoloLens 2 Research Mode APIs](https://github.com/microsoft/HoloLens2ForCV/blob/main/Docs/ResearchMode-ApiDoc.pdf) in Windows Runtime classes. The generated Windows Runtime component may then be consumed by C# Universal Windows Platform (UWP) apps.
 
 ### StereoKit
 
