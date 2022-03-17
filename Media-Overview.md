@@ -1,18 +1,18 @@
 The following is a brief overview of support for streaming media in Platform for Situated Intelligence.
 
-__NOTE__: Support for web cameras is currently limited to Windows only.
-
 ## Basic Components
 
-There are three main components exposed by the \Psi Media Library. All of these components are part of the Microsoft.Psi.Media namespace.
-<h4>MediaCapture</h4>
-The <see cref="Microsoft.Psi.Media.MediaCapture">MediaCapture</see> component enables capturing of video from web camera.
-<h4>MediaSource</h4>
-The <see cref="Microsoft.Psi.Media.MediaSource">MediaSource</see> component enables play back of video from an external file/URL.
-<br/>__NOTE__: The MediaSource component is only available on the Windows platform.
-<h4>Mpeg4Writer</h4>
-The <see cref="Microsoft.Psi.Media.Mpeg4Writer">Mpeg4Writer</see> component enables writing of \Psi Images to an external MPEG4 file.
-<br/>__NOTE__: The Mpeg4Writer component is only available on the Windows platform.
+There are three main components exposed by the \psi Media Library. All of these components are part of the `Microsoft.Psi.Media` namespace.
+
+- __MediaCapture__: Enables capturing of video from a camera.
+  - _Note for Windows_: Only Media Foundation devices are supported (physical and virtual cameras). DirectShow is not supported.
+  - _Note for Linux_: The webcam must be accessible via a virtual device node such as `/dev/video0`. Audio is not emitted from this component, but an `AudioCapture` component can be used for that purpose.
+
+- __MediaSource__: Eables playback of video from an external file/URL.
+  - _Note_: Only available on Windows.
+
+- __Mpeg4Writer__: Enables writing of \psi Images to an external MPEG4 file.
+  - _Note_: Only available on Windows.
 
 ## Common Patterns of Usage
 
@@ -20,7 +20,7 @@ The <see cref="Microsoft.Psi.Media.Mpeg4Writer">Mpeg4Writer</see> component enab
 
 The following code snippet demonstrates how to capture audio and video from a web camera. The video is then converted into a stream of JPG images. 
 
-__NOTE__: Currently, the `MediaCapture` component requires you to specify a image resolution and frame rate that the hardware supports. If you specify an unsupported resolution or frame rate \\psi will throw an ArgumentException error.
+_Note_: Currently, the `MediaCapture` component requires you to specify a image resolution and frame rate that the hardware supports. If you specify an unsupported resolution or frame rate \\psi will throw an ArgumentException error.
 
 ```csharp
 using (var pipeline = Pipeline.Create())
