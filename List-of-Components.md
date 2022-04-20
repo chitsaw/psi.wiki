@@ -83,9 +83,13 @@ The table below contains the list of \psi components that are available in the c
 | __HandsSensor__ <br> Microsoft.Psi.MixedReality | Component that tracks the user's hand poses. | AnyCPU | No |
 | __Handle__ <br> Microsoft.Psi.MixedReality | Component that implements a moveable StereoKit UI handle. | AnyCPU | No |
 | __SpatialSound__ <br> Microsoft.Psi.MixedReality | Component that renders audio at a particular 3D location. | AnyCPU | No |
-| __MeshStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders a single mesh using StereoKit. | AnyCPU | No |
-| __MeshesStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders a collection of meshes using StereoKit. | AnyCPU | No |
-| __RectanglesStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders a collection of rectangles as meshes using StereoKit. | AnyCPU | No |
+| __MeshStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders a single StereoKit mesh. | AnyCPU | No |
+| __Mesh3DStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders a `Mesh3D` using StereoKit. | AnyCPU | No |
+| __Rectangle3DStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders a `Rectangle3D` using StereoKit. | AnyCPU | No |
+| __Box3DStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders a `Box3D` using StereoKit. | AnyCPU | No |
+| __EncodedImageRectangle3DStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders an encoded image placed on a `Rectangle3D` using StereoKit. | AnyCPU | No |
+| __TextStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders text on a billboard using StereoKit. | AnyCPU | No |
+| __HandsStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that controls how StereoKit renders the user's hands. | AnyCPU | No |
 
 <a name="ThirdParty"></a>
 

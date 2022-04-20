@@ -35,14 +35,3 @@ The major areas of focus for the near future are:
 # Features Planned for Next Release
 
 This section contains more specific information about features we hope to make available in the next release. We will continue to update the list below on a faster cadence moving forward, so feel free to check back often. 
-
-#### __Runtime__
-* Support for naming components and stream operators for better pipeline visualization / debugging experience;
-
-#### __Visualization__
-
-* Support for easier/quicker navigation: e.g., double-click on a session to switch to it; double-click on a regular stream to expand the stream members; "Go To Time" button on PsiStudio toolbar; support for adding multiple partitions from a specified folder, etc.
-
-#### __Diagnostics__
-
-* Update pipeline visualization to show the type of interpolator used by Join and Fuse as a tooltip on hover over the respective component.

@@ -1,6 +1,6 @@
 Platform for Situated Intelligence supports using a Microsoft Azure Kinect Camera (see also [Microsoft Kinect V2](Kinect-Overview) support). This includes capture of video, infrared, depth, audio, and body tracking streams from the Azure Kinect. A [sample application available here](https://github.com/microsoft/psi-samples/tree/main/Samples/AzureKinectSample) demonstrates its use.
 
-**Please note**: <br/>Supported platforms for Azure Kinect currently includes 64-bit Windows 10 and Ubuntu 18.04 only ([vote for Mac support here](https://feedback.azure.com/forums/920053-azure-kinect-dk/suggestions/38061958-please-allow-for-macos-support-should-be-minima)).
+**Please note**: <br/>Supported platforms for Azure Kinect currently includes 64-bit Windows 10/11 and Ubuntu 18.04 only ([vote for Mac support here](https://feedback.azure.com/forums/920053-azure-kinect-dk/suggestions/38061958-please-allow-for-macos-support-should-be-minima)).
 
 # Basic Components
 
@@ -130,7 +130,7 @@ var azureKinect = new AzureKinect(
         BodyTrackerConfiguration =
             new AzureKinectBodyTrackerConfiguration()
             {
-                CpuOnlyMode = true,    // set to false if a CUDA supported GPU is available
+                CpuOnlyMode = true,    // set to false to use the GPU
                 TemporalSmoothing = 0.5f,
             },
     });
@@ -144,8 +144,9 @@ azureKinect.Bodies.Do(bodies =>
 The following are available as part of the `AzureKinectBodyTrackerConfiguration`:
 
 - **TemporalSmoothing:** The temporal smoothing to use across frames for the body tracker. Set between 0 for no smoothing and 1 for full smoothing (default 0.5 seconds).
-- **CpuOnlyMode:** Whether to perform body tracking computation only on the CPU. If false, the tracker requires CUDA hardware and drivers (default `false`).
+- **CpuOnlyMode:** Whether to use CPU only mode to run the tracker. If false, GPU mode is used. The CPU only mode doesn't require the machine to have a GPU to run the tracker, but it will be much slower than the GPU mode. (default `false`).
 - **SensorOrientation:** The sensor orientation used by body tracking (default upright).
+- **UseLiteModel:** Whether to use the "lite" model for pose estimation, which trades ~2x performance increase for ~5% accuracy decrease. If false, the standard model is used. (default `false`).
 
 ## Decoupled Body Tracking Component
 
@@ -156,11 +157,12 @@ var bodyTracker = new AzureKinectBodyTracker(
     pipeline,
     new AzureKinectBodyTrackerConfiguration()
     {
-        CpuOnlyMode = true, // false if CUDA supported GPU available
+        TemporalSmoothing = 0.5f,
+        UseLiteModel = true,
     });
 ```
 
-This component consumes `DepthImage` and `InfraredImage` streams as well as a the 'AzureKinectSensorCalibration` stream that contains the sensor calibration information; these streams are produced by the `AzureKinectSensor` component, and can be persisted and leveraged for running the tracker at a later time.
+This component consumes `DepthImage` and `InfraredImage` streams as well as an `AzureKinectSensorCalibration` stream that contains the sensor calibration information; these streams are produced by the `AzureKinectSensor` component, and can be persisted and leveraged for running the tracker at a later time.
 
 For instace, assuming these streams were persisted into a store, we can open them up as follows: 
 

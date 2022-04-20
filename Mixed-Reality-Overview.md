@@ -61,9 +61,13 @@ The current set of output and rendering components provided includes:
 | :--- | :---- | :-----: |
 | __SpatialSound__ | Component that renders audio at a particular 3D location. | AnyCPU |
 | __Handle__ | Component that implements a moveable StereoKit UI handle. | AnyCPU |
-| __MeshStereoKitRenderer__ | Component that renders a single mesh using StereoKit. | AnyCPU |
-| __MeshesStereoKitRenderer__ | Component that renders a collection of meshes using StereoKit. | AnyCPU |
-| __RectanglesStereoKitRenderer__ | Component that renders a collection of rectangles as meshes using StereoKit. | AnyCPU |
+| __MeshStereoKitRenderer__ | Component that renders a single StereoKit mesh. | AnyCPU |
+| __Mesh3DStereoKitRenderer__ | Component that renders a `Mesh3D` using StereoKit. | AnyCPU |
+| __Rectangle3DStereoKitRenderer__ | Component that renders a `Rectangle3D` using StereoKit. | AnyCPU |
+| __Box3DStereoKitRenderer__ | Component that renders a `Box3D` using StereoKit. | AnyCPU |
+| __EncodedImageRectangle3DStereoKitRenderer__ | Component that renders an encoded image placed on a `Rectangle3D` using StereoKit. | AnyCPU |
+| __TextStereoKitRenderer__ | Component that renders text on a billboard using StereoKit. | AnyCPU |
+| __HandsStereoKitRenderer__ | Component that controls how StereoKit renders the user's hands. | AnyCPU |
 
 ## A Note About Coordinate Systems
 
@@ -89,7 +93,7 @@ await MixedReality.InitializeAsync();
 ```
 at the beginning of your application. This call will generate a world spatial anchor that is persisted across sessions (if the app is being installed and run for the first time), or loads the world spatial anchor from memory if the app has already been installed and run before (simply uninstall the app on the HoloLens if you wish to create a new world spatial anchor from scratch).
 
-In the provided `Microsoft.Psi.MixedReality` sensor components, all coordinate system poses are *immediately* transformed (before being published on streams) into \\psi basis in world coordinates (using the world spatial anchor). Similarly, the provided StereoKit rendering components convert in the opposite direction (from \\psi world coordinates to HoloLens StereoKit coordinates) before actually performing the rendering using StereoKit. Several extension methods are provided to accomplish these coordinate system transformations. Using these methods in your own custom components will allow application developers to reason fully in the familiar \\psi coordinate system basis without worrying about the HoloLens basis or how the device happened to be posed at startup.
+In the provided `Microsoft.Psi.MixedReality` sensor components, all coordinate system poses are *immediately* transformed (before being published on streams) into \\psi basis in world coordinates (using the world spatial anchor). Similarly, the provided StereoKit rendering components automatically render in the correct coordinate system. By following these existing patterns when developing new apps and components, you will be able to reason fully in the familiar \\psi coordinate system basis without worrying about the HoloLens basis or how the device happened to be posed at startup.
 
 ## Example App
 

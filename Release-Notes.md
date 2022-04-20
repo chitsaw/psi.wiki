@@ -1,5 +1,107 @@
 For changes in the Github repository since the last release [see here](Changes-Since-Last-Release).
 
+## __2022/04/20: Beta-release, version 0.17.52.1__
+
+### __Overview__:
+
+This release includes important updates to mixed reality support in \\psi, including a set of tools for streaming data from a HoloLens 2 to a separate PC for data collection and export. The release also includes several updates to visualization and PsiStudio, the addition of a wrapper for running MaskRCNN models, updates to Azure Kinect Components, as well as some runtime updates and various other bug fixes.
+
+### __Changes to Mixed Reality__
+- Introduced `ResearchCameraConfiguration` base type; now `VisibleLightCameraConfiguration` and `DepthCameraConfiguration` derive from this base type; in the process renamed `Mode` configuration property to `DepthSensorType` and `VisibleLightSensorType` respectively.
+- Added `GetCurrentTimeFromOpenXr()` extension method on pipeline for retrieving the current time from OpenXR.
+- Updated originating time computation at various mixed reality sensor components to more accurately reflect capture time.
+- Added capability (and corresponding configuration option) for outputting camera view streams (using the new `*ImageCameraView` types) from the photovideo, depth, and visible light cameras.
+- Changed `PhotoVideoCamera` to emit encoded NV12 images or image camera views (for increased performance).
+- `DepthCamera` and `VisibleLightCamera` now allow for calling a `Calibrate()` method prior to starting the pipeline. The calibration process is compute intensive and sometimes it is desirable to compute the calibration information prior to starting the pipeline to avoid slowdowns on pipeline startup.
+- Refactored and simplified the set of operators available for converting poses to/from StereoKit.
+- Added `PsiInput ` static class that provides head, hand, and eye inputs in \\psi world coordinates.
+- Established a pattern for creating new StereoKit renderers (deriving from `StereoKitRenderer`), and added a few more.
+- Changed `EyesSensor` output representation from a `CoordinateSystem` to a `Ray3D`.
+- Added an `Out` emitter to the `HandsSensor` that carries both hands in a tuple (Left, Right).
+
+### __Added HoloLens Data Capture Applications__
+- Added a set of tools that enable capturing sensor data from the HoloLens 2 device into \psi stores, and for exporting these stores to other formats.
+    * __HoloLensCaptureApp__: is an application runs on the HoloLens, capturing and remoting data streams.
+    * __HoloLensCaptureServer__: is an application that runs on a Windows machine, receiving remoted data streams from the HoloLensCaptureApp and writing them to a \psi store.
+    * __HoloLensCaptureExporter__: is a tool that can convert the data captured in the \psi stores to other formats.
+
+### __Changes to Azure Kinect Components__
+- Updated Nuget references `Microsoft.Azure.Kinect.Sensor` to 1.4.1 and `Microsoft.Azure.Kinect.BodyTracking` to 1.1.1, which bring several improvements in the underlying SDKs, including no longer requiring CUDA dependencies and supporting more GPU setups.
+- Added an additional configuration option to the `AzureKinectBodyTracker` component for optionally using the "lite" version of the underlying pose estimation model. According to the [Azure Kinect documentation]( https://docs.microsoft.com/en-us/azure/Kinect-dk/body-sdk-download), "this model trades ~2x performance increase for ~5% accuracy decrease."
+
+### __Changes to Imaging and Calibration__
+- Added `Description` member on `IImageToStreamEncoder` and `IDepthImageToStreamEncoder`; this in turns allows more informative displays in diagnostics visualization when using encoders.
+- Added `IImage` and `IDepthImage` interfaces.
+- Renamed `EncodedImage.SetBuffer(...)`, which copys from a `byte[]`, to `EncodedImage.CopyFrom(...)`.
+- Added `EncodedImage.CopyFrom(...)` overload allowing data to be copied from a memory pointer.
+- Separated JPEG/PNG decoders into `ImageFromBitmapStreamDecoder` in each of `Microsoft.Psi.Imaging.Windows` and `Microsoft.Psi.Imaging.Linux`
+- Separated GZip decoder into `ImageFromGZipStreamDecoder` in cross-platform `Microsoft.Psi.Imaging`
+- Added NV12 decoder `ImageFromNV12StreamDecoder` in cross-platform `Microsoft.Psi.Imaging`
+- `ImageFromStreamDecoder` now supports NV12 encoding.
+- Renamed type `DepthPixelSemantics` to `DepthValueSemantics`; the depth pixel semantics information has been migrated in a breaking change from the `CameraIntrinsics` type to the `DepthImage` type, which now stores two new members: `DepthValueSemantics` and `DepthValueToMetersScaleFactor`.
+- Fixed a bug in `CalibrationExtensions.CalibrateCameraIntrinsicsAndExtrinsics()` where the bottom-right element of the resulting intrinsics matrix was not properly being set to a value of 1.
+
+### __Changes to Visualization and PsiStudio__
+The release includes several usability updates for PsiStudio, as well as a few adapters, visualizers and infrastructural updates:
+- Added support for moving the selection to the right or the left (via Alt+Left/Alt+Right, or toolbar buttons).
+- Added support for switching the currently visualized session by double-clicking on it.
+- Added "Go To Time" button on toolbar, also accessible via Ctrl+G shortcut and from the context menu on any panel.
+- Double-click on a regular stream in the datasets menu expands the stream members.
+- Added the ability to set the default cursor epsilon on instant visualization panels.
+- Added property on labeled rectangle visualizers to show/hide the label.
+- Sessions now support adding multiple partitions from a specified folder.
+- Dataset now supports adding session (with multiple partitions) from a specified folder.
+- Dataset now supports adding multiple sessions (with multiple partitions) from a specified folder.
+- Expanded support to copy to clipboard to include session name and/or cursor time. 
+- Added support for switching which session is being visualized from the context menu of a partition or stream in a non-visualized partition.
+- Added adapters to visualize `Mesh3D` objects as point clouds (showing only the vertices).
+- Added support for visualizing lists of `Ray3D` objects.
+- Added support for naming stream adapters via the `StreamAdapter` attribute and constructing better stream context menu item names when multiple visualizers with different adapters with the same type signature are available.
+- Addressed an issue that was creating a 2x slowdown in rendering visualizations that use a canvas view.
+- Fixed a bug when [copying cursor time to clipboard](https://github.com/microsoft/psi/pull/214).
+- A few small [enhancements to text visualizers](https://github.com/microsoft/psi/pull/215).
+
+### __Changes to Spatial.Euclidean__
+- Converted `Box3D` type from struct to class and updated corresponding visualizers.
+- Added `Scale()` method on `Box3D` and `Bounds3D`.
+- Added a public constructor for `PointCloud3D` from matrix.
+- Added epsilon tolerance parameters to `AngularVelocity3D`, `CoordinateSystemVelocity3D` constructors and `Bounds3D.ContainsPoint()` method.
+- Added `Mesh3D.ToPointCloud3D()` method to convert mesh vertices to a point cloud.
+- Added `ImageCameraView` types containing `Shared<Image>` along with camera intrinsics (`ICameraIntrinsics`) and pose (`CoordinateSystem`).
+  - Added corresponding `EncodedImageCameraView`, `DepthImageCameraView`, and `EncodedDepthImageCameraView` and PsiStudio visualizers.
+  - Added adapters from `(<image>, ICameraIntrinsics, CoordinateSystem)` to new `*ImageCameraView` types.
+
+
+### __Changes to Runtime__
+- Added support for naming components and stream operators, as well as default names for most components and stream operators. This enables a more readable display of component names when visualizing pipeline diagnostics.
+- Stores containing streams of `Dictionary<TKey, TValue>` are now cross-platform compatible.
+- Fixed an issue in the store writer `OpenStream()` method regarding setting the opened time (which ensures correct behavior in batch processing / replay).
+- Fixed an issue where pipeline shutdown was sometimes being delayed due to a pending message with an originating time in the future.
+
+
+### __Changes to Annotations__
+- Renamed `AnnotationSchema.Load()` to `AnnotationSchema.LoadFrom()` and added `TryLoadFrom()` method.
+- Refined/updated overloads for `ToTimeIntervalAnnotations()` stream operator (used for constructing time interval annotations from various source streams).
+
+
+### __Changes to CognitiveServices.Vision__
+- Added stream operators for exposing various image analysis results.
+
+### __Changes to Interop__
+- `TcpSource` now supports custom, user-specified deallocators to manage the lifetimes of the objects it creates.
+
+### __Changes to ONNX__
+
+- Added support for using shape dictionaries when running onnx models.
+- Added Mask R-CNN model runner (object detection, classification, bounding boxes and masks) and a PsiStudio visualizer.
+
+### __Diagnostics__
+
+- Updated pipeline visualization to show the type of interpolator used by `Join` and `Fuse` as a tooltip on hover over the respective component.
+- Added statistic for percentages of messages dropped to pipeline diagnostics visualization.
+
+
+
 ## __2022/02/08: Beta-release, version 0.16.92.1__
 
 ### __Overview__:

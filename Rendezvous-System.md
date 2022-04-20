@@ -4,7 +4,7 @@ Note: The `RedezvousClient` and `RedezvousServer` components below rely on TCP s
 
 ## Rendezvous Information
 
-The `Rendezvous` class holds information about available streams of data as a hierarchy of processes, containing endpoints, containing streams. Each `Rendezvous.Process` is named and contains a collection of `Rendezvous.Endpoints`. Endpoints represent the information needed to connect to the various types of network stream protocols available in \psi.
+The `Rendezvous` class holds information about available streams of data as a hierarchy of processes, containing endpoints, containing streams. Each `Rendezvous.Process` is named, as well as optionally versioned, and contains a collection of `Rendezvous.Endpoints`. Endpoints represent the information needed to connect to the various types of network stream protocols available in \psi.
 
 * `Rendezvous.TcpEndpoint` represents `TcpWriter` output (address and port)
 * `Rendezvous.NetMQEndpoint` represents `NetMQWriters` (address)
@@ -55,7 +55,8 @@ server.Rendezvous.TryAddProcess(
             remoteExporter.ToRendezvousEndpoint(host: currentMachine),
             tcpWriter.ToRendezvousEndpoint(address: currentMachine),
             netMqWriter.ToRendezvousEndpoint(),
-        }));
+        },
+        "Version1.0"));
 ```
 
 As pipelines are shutdown, `server.Rendezvous.TryRemoveProcess("MyApp")` should be called.
@@ -72,6 +73,11 @@ client.Rendezvous.ProcessAdded += (_, p) =>
 {
     if (process.Name == "MyApp")
     {
+        if (process.Version != "Version1.0")
+        {
+            throw new Exception("Unexpected process version.");
+        }
+
         foreach (var endpoint in process.Endpoints)
         {
             if (endpoint is Rendezvous.RemoteExporterEndpoint remoteExporterEndpoint)
