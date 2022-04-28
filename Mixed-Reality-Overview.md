@@ -69,6 +69,16 @@ The current set of output and rendering components provided includes:
 | __TextStereoKitRenderer__ | Component that renders text on a billboard using StereoKit. | AnyCPU |
 | __HandsStereoKitRenderer__ | Component that controls how StereoKit renders the user's hands. | AnyCPU |
 
+## Capturing HoloLens Sensor Streams
+
+Some useful tools and example apps for capturing, remoting, and exporting HoloLens sensor data, are provided in the [HoloLensCapture folder](https://github.com/microsoft/psi/tree/master/Sources/MixedReality/HoloLensCapture). These include:
+
+* [HoloLensCaptureApp](https://github.com/microsoft/psi/tree/master/Sources/MixedReality/HoloLensCapture/HoloLensCaptureApp) runs on the HoloLens, capturing and remoting data streams.
+* [HoloLensCaptureServer](https://github.com/microsoft/psi/tree/master/Sources/MixedReality/HoloLensCapture/HoloLensCaptureServer) runs on a separate machine, receiving remoted data streams and writing to a \\psi store.
+* [HoloLensCaptureExporter](https://github.com/microsoft/psi/tree/master/Sources/MixedReality/HoloLensCapture/HoloLensCaptureExporter) is a tool to convert data within \\psi stores to other formats.
+
+Data can be collected by running the capture app on the HoloLens device and remoting the streams of sensor data to the server app which is running on a different machine. Communication may be over WiFi or via USB tethering. Data stores written by the server may then be examined and analyzed in [PsiStudio](https://github.com/microsoft/psi/wiki/Psi-Studio) or may be processed by other \\psi applications. While \\psi stores are optimized for performance and work well with PsiStudio and other \\psi applications, you can also use the exporter tool to export to other standard formats.
+
 ## A Note About Coordinate Systems
 
 HoloLens assumes a different basis for its coordinate systems than \\psi does. In HoloLens, it is assumed that Forward=-Z, Right=X, and Up=Y:
@@ -89,7 +99,7 @@ As a reminder, in \\psi, the basis asssumption (as inherited from `MathNET`) is 
 
 In addition, StereoKit assumes by default a root coordinate system frame that is essentially the pose of the headset at the moment the application started running. However, it is useful to define a "world" coordinate system frame that is consistent across sessions of running your mixed reality application. To accomplish this, simply make sure to call
 ```csharp
-await MixedReality.InitializeAsync();
+MixedReality.InitializeAsync();
 ```
 at the beginning of your application. This call will generate a world spatial anchor that is persisted across sessions (if the app is being installed and run for the first time), or loads the world spatial anchor from memory if the app has already been installed and run before (simply uninstall the app on the HoloLens if you wish to create a new world spatial anchor from scratch).
 
@@ -102,7 +112,7 @@ Let's walk through a simple example of a mixed reality application using \\psi. 
 In `Program.cs`, create a main function with some boilerplate code at the top for initializing StereoKit and the world coordinate system:
 
 ```csharp
-static async Task Main()
+static void Main()
 {
     if (!SK.Initialize(
         new SKSettings
@@ -115,7 +125,7 @@ static async Task Main()
     }
 
     // Initialize MixedReality statics
-    await MixedReality.InitializeAsync();
+    MixedReality.InitializeAsync().GetAwaiter().GetResult();
 
     ...
 }
@@ -127,7 +137,7 @@ In this example, we will first instantiate a rendering component for the virtual
 
 ```csharp
 // Instantiate the marker renderer (starting pose of 1 meter forward, 30cm down).
-var markerPose = new CoordinateSystem(new Point3D(1, 0, -0.3), UnitVector3D.XAxis, UnitVector3D.YAxis, UnitVector3D.ZAxis);
+var markerPose = CoordinateSystem.Translation(new Vector3D(1, 0, -0.3));
 var markerMesh = MeshStereoKitRenderer.MeshFromEmbeddedResource("HoloLensSamples.Assets.Marker.Marker.glb");
 var marker = new MeshStereoKitRenderer(pipeline, markerMesh, markerPose, new Vector3D(1, 1, 1), System.Drawing.Color.LightBlue);
 ```
@@ -139,7 +149,7 @@ Next we will instantiate a `Handle` component in the same position as the marker
 var handle = new Handle(
     pipeline,
     markerPose,
-    new Vector3D(markerMesh.Bounds.dimensions.x, markerMesh.Bounds.dimensions.x, markerMesh.Bounds.dimensions.y * 2));
+    new Vector3D(markerMesh.Bounds.dimensions.x, markerMesh.Bounds.dimensions.y, markerMesh.Bounds.dimensions.z));
 ```
 
 Next we will use a `Generator` source component to generate a stream of rotations that will be used to slowly spin the marker.
@@ -157,7 +167,7 @@ Finally, we will `Join` the spin rotation with the user-driven `Handle` movement
 // combine spinning with user-driven movement
 spin.Join(handle, RelativeTimeInterval.Infinite)
     .Select(m => m.Item1.TransformBy(m.Item2))
-    .PipeTo(marker.PoseInput);
+    .PipeTo(marker.Pose);
 ```
 
 And that's it! This is but a simple example, but by bringing to bear all of the capabilities and affordances of \\psi, one can start to imagine many more interesting and complex applications that can be quickly developed for mixed reality scenarios. While this sample focused more on driving the output/rendering with \\psi, the infrastructure provides easy access to all of the sensor streams as well (see list of source components above) which can be processed, combined, and manipulated using the full power of the components and operators available in the \\psi framework. Have fun!
