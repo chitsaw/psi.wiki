@@ -89,7 +89,7 @@ HoloLens assumes a different basis for its coordinate systems than \\psi does. I
      | /
  	 +-----> X
 
-As a reminder, in \\psi, the basis asssumption (as inherited from `MathNET`) is that Forward=X, Left=Y, and Up=Z:
+As a reminder, in \\psi, the basis assumption (as inherited from `MathNET`) is that Forward=X, Left=Y, and Up=Z:
 
         	Z
         	|   X
