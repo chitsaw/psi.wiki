@@ -2,7 +2,28 @@ To build, first you will need to clone the Platform for Situated Intelligence [g
 
 ## On Windows
 
-Starting with release 0.12.53.2, Visual Studio 2019 is required to build the `Psi.sln` solution on Windows.
+Visual Studio (2022 or 2019) is required to build the `Psi.sln` solution on Windows.
+
+__Setup Visual Studio 2022__:
+
+Install [Visual Studio 2022](https://www.visualstudio.com/vs/). The Community Edition of Visual Studio is sufficient. Make sure the following features are installed (you can check these features by running the Visual Studio Installer again and looking at both the Workloads and Individual components tabs):
+
+* Workloads:
+  * __.NET desktop development__
+  * __Desktop development with C++__
+  * __Universal Windows Platform development__
+
+* Individual Components:
+  * __.NET Core 3.1 Runtime (LTS)__
+  * __MSVC v142 - VS 2019 C++ x64/x86 build tools (v14. 29-16.11)__
+  * __MSVC v142 - VS 2019 C++ x64/x86 Spectre-mitigated libs (v14. 29-16.11)__
+  * __C++ v14.29 (16.11) ATL for v142 build tools with Spectre Mitigations (x86 & x64)__
+  * __Windows 10 SDK (10.0.18362.0)__
+
+* Installation details (right-hand panel):
+  * __Universal Windows Platform development__ (expand Optional tab):
+    *  __C++ (v143) Universal Windows Platform tools__
+
 
 __Setup Visual Studio 2019__:
 
