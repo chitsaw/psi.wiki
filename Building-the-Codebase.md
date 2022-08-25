@@ -53,6 +53,7 @@ __Build__:
 
 * Launch Visual Studio.
 * Open the `Psi.sln` solution from the root of your cloned repo.
+  * NOTE: The first time you open the solution, you may encounter a popup dialog prompting you to retarget certain projects to a later Windows SDK version and platform toolset. You may dismiss this dialog by clicking the Candel button.
 * From the *Build* menu choose *Rebuild Solution*.
   * This will build the currently selected configuration (Release or Debug).
   * It is a good idea to build both configurations - select the other configuration and rebuild.
