@@ -14,7 +14,7 @@ Platform for Situated Intelligence addresses these challenges and provides a rob
 
 **Tools**. \\psi provides a powerful set of tools that enable data visualization, data annotation, replay and experimentation, analytics and machine learning development for integrative-AI systems. The visualization subsystem allows for live and offline visualization of streaming data. A set of data processing APIs allow for re-running algorithms over collected data, data analytics and feature extraction for machine learning. The image below shows the multimodal visualization tool included in the framework; in this illustration, the tool was configured to visualize a variety of streams from a \\psi application that attempts to identify the objects that someone points to in a room.
 
-![Platform for Situated Intelligence Studio](PsiStudio.jpg)
+![Platform for Situated Intelligence Studio](https://user-images.githubusercontent.com/7461717/189011291-8cb3e205-dfb1-407a-9cf0-8645bdaaf49d.jpg)
 
 **Components**. \\psi provides an open ecosystem of components, wrapping a variety of technologies. \\psi applications can be easily developed by wiring together such components, and new components can be easily authored. The [initial set of components](List-of-Components) focuses on multimodal sensing and processing, and includes sensor components for cameras and microphones, audio and image processing, speech, language, vision, as well as components that wrap cloud services (e.g., Azure Cognitive Services) or ML models (e.g., ONNX). We to further broaden this ecosystem with community contributions.
 
