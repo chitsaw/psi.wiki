@@ -70,26 +70,29 @@ The table below contains the list of \psi components that are available in the c
 | __TcpWriter__ <br> Microsoft.Psi.Interop | Component that serializes and writes messages to a remote server over TCP. | AnyCPU | Yes |
 | __TcpSource__ <br> Microsoft.Psi.Interop | Component that reads and deserializes from a remote server over TCP. | AnyCPU | Yes |
 | <h3>Mixed Reality</h3>| | | |
-| __PhotoVideoCamera__ <br> Microsoft.Psi.MixedReality | Component that captures and streams RGB images from the mixed reality device's PV (photo-video) camera. | UWP | No |
-| __DepthCamera__ <br> Microsoft.Psi.MixedReality | Component that captures and streams depth images from the mixed reality device's depth camera. | UWP | No |
-| __Gyroscope__ <br> Microsoft.Psi.MixedReality | Component that captures and streams a mixed reality device's gyroscope data. | UWP | No |
-| __Accelerometer__ <br> Microsoft.Psi.MixedReality | Component that captures and streams a mixed reality device's accelerometer data. | UWP | No |
-| __Magnetometer__ <br> Microsoft.Psi.MixedReality | Component that captures and streams a mixed reality device's magnetometer data. | UWP | No |
-| __VisibleLightCamera__ <br> Microsoft.Psi.MixedReality | Component that captures and streams grayscale images from the mixed reality device's visible light cameras. | UWP | No |
+| __PhotoVideoCamera__ <br> Microsoft.Psi.MixedReality.MediaCapture | Component that captures and streams RGB images from the mixed reality device's PV (photo-video) camera. | UWP | No |
+| __Microphone__ <br> Microsoft.Psi.MixedReality.MediaCapture | Component that captures and streams audio from the mixed reality device's microphone. | UWP | No |
 | __SceneUnderstanding__ <br> Microsoft.Psi.MixedReality | Component that captures and streams [Scene Understanding](https://docs.microsoft.com/en-us/windows/mixed-reality/design/scene-understanding) information. | UWP | No |
-| __Microphone__ <br> Microsoft.Psi.MixedReality | Component that captures and streams audio from the mixed reality device's microphone. | AnyCPU | No |
-| __HeadSensor__ <br> Microsoft.Psi.MixedReality | Component that tracks the user's head pose. | AnyCPU | No |
-| __EyesSensor__ <br> Microsoft.Psi.MixedReality | Component that tracks the user's eye gaze. | AnyCPU | No |
-| __HandsSensor__ <br> Microsoft.Psi.MixedReality | Component that tracks the user's hand poses. | AnyCPU | No |
-| __Handle__ <br> Microsoft.Psi.MixedReality | Component that implements a moveable StereoKit UI handle. | AnyCPU | No |
-| __SpatialSound__ <br> Microsoft.Psi.MixedReality | Component that renders audio at a particular 3D location. | AnyCPU | No |
-| __MeshStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders a single StereoKit mesh. | AnyCPU | No |
-| __Mesh3DStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders a `Mesh3D` using StereoKit. | AnyCPU | No |
-| __Rectangle3DStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders a `Rectangle3D` using StereoKit. | AnyCPU | No |
-| __Box3DStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders a `Box3D` using StereoKit. | AnyCPU | No |
-| __EncodedImageRectangle3DStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders an encoded image placed on a `Rectangle3D` using StereoKit. | AnyCPU | No |
-| __TextStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that renders text on a billboard using StereoKit. | AnyCPU | No |
-| __HandsStereoKitRenderer__ <br> Microsoft.Psi.MixedReality | Component that controls how StereoKit renders the user's hands. | AnyCPU | No |
+| __HandsSensor__ <br> Microsoft.Psi.MixedReality.OpenXR | Component that provides access to the user's hand poses via OpenXR. | AnyCPU | No |
+| __GazeSensor__ <br> Microsoft.Psi.MixedReality.WinRT | Component that tracks the user's head and gaze poses | UWP | No |
+| __DepthCamera__ <br> Microsoft.Psi.MixedReality.ResearchMode | Component that captures and streams depth images from the mixed reality device's depth camera. | UWP | No |
+| __VisibleLightCamera__ <br> Microsoft.Psi.MixedReality.ResearchMode | Component that captures and streams grayscale images from the mixed reality device's visible light cameras. | UWP | No |
+| __Gyroscope__ <br> Microsoft.Psi.MixedReality.ResearchMode | Component that captures and streams a mixed reality device's gyroscope data. | UWP | No |
+| __Accelerometer__ <br> Microsoft.Psi.MixedReality.ResearchMode | Component that captures and streams a mixed reality device's accelerometer data. | UWP | No |
+| __Magnetometer__ <br> Microsoft.Psi.MixedReality.ResearchMode | Component that captures and streams a mixed reality device's magnetometer data. | UWP | No |
+| __Microphone__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that captures and streams audio from the mixed reality device's microphone. | AnyCPU | No |
+| __HeadSensor__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that tracks the user's head pose. | AnyCPU | No |
+| __EyesSensor__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that tracks the user's eye gaze. | AnyCPU | No |
+| __HandsSensor__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that tracks the user's hand poses. | AnyCPU | No |
+| __Handle__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that implements a moveable StereoKit UI handle. | AnyCPU | No |
+| __SpatialSound__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that renders audio at a particular 3D location. | AnyCPU | No |
+| __MeshRenderer__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that renders a single StereoKit mesh. | AnyCPU | No |
+| __Mesh3DRenderer__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that renders a `Mesh3D` using StereoKit. | AnyCPU | No |
+| __Rectangle3DRenderer__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that renders a `Rectangle3D` using StereoKit. | AnyCPU | No |
+| __Box3DRenderer__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that renders a `Box3D` using StereoKit. | AnyCPU | No |
+| __EncodedImageRectangle3DRenderer__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that renders an encoded image placed on a `Rectangle3D` using StereoKit. | AnyCPU | No |
+| __TextRenderer__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that renders text on a billboard using StereoKit. | AnyCPU | No |
+| __HandsRenderer__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that controls how StereoKit renders the user's hands. | AnyCPU | No |
 
 <a name="ThirdParty"></a>
 

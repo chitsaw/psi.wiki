@@ -47,8 +47,6 @@ A couple of the projects in the Platform for Situated Intelligence codebase have
 
 * __RealSense Support__: the __Microsoft.Psi.RealSense.Windows.x64__ and __Microsoft.Psi.RealSense_Interop.Windows.x64__ projects (from the `Sources\RealSense` folder) provide support for the Intel RealSense depth camera. This requires the [Intel RealSense SDK v2.0](https://realsense.intel.com/sdk-2/) to be installed. Additionally, you will need to set an environment variable named `RealSenseSDKDir` that points to the location in which you installed the SDK (typically _C:\Program Files (x86)\Intel RealSense SDK 2.0_), and also ensure that the SDK bin folder (typically _C:\Program Files (x86)\Intel RealSense SDK 2.0\bin\x64_) is added to your system `Path` environment variable.
 
-* __FFMPEG Support__: the __Microsoft.Psi.Media.Windows.x64__ and __Microsoft.Psi.Media_Interop.Windows.x64__ projects (from the `Sources\Media` folder) provide support for playback of media files via [FFMPEG](https://ffmpeg.org/). Use of FFMPEG requires the [FFMPEG SDK](https://ffmpeg.org/download.html#build-windows) to be installed. Additionally, you will need to set an environment variable named `FFMPEGDir` that points to the location in which you installed the SDK. The path should be the root of the FFMPEG folder which contains the _LICENSE.txt_ file. For instance, `D:\FFMPEG\ffmpeg-20180227-fa0c9d6-win64-dev`.
-
 __Build__:
 
 * Launch Visual Studio.
@@ -67,6 +65,10 @@ __Prerequisites__:
 You will need .NET 5 on Linux. You can find the [installation instructions here](https://docs.microsoft.com/en-us/dotnet/core/linux-prerequisites). Be sure to install version 5.0, as some of the Psi packages require this in order to build. To check your installation, run `dotnet --info` in your terminal. You should see lists of information such as Runtime Environment and SDK Versions.
 
 Although \psi is built on .NET Standard, IL assembly still depends on _Mono's_ `ilasm` tool. [Install at least `mono-devel`](https://www.mono-project.com/download/stable/#download-lin). It is important to install (or reinstall) Mono _after_ the .NET SDK. If you see an error such as `IL/MemoryAccess.il (16, 0): error : irrecoverable synatx error` it is likely due to an incompatible `ilasm` installation (try reinstalling Mono).
+
+__Optional Prerequisites for FFmpeg Support__:
+
+* The __Microsoft.Psi.Media.Linux__ and __Microsoft.Psi.Media_Interop.Linux__ projects (from the `Sources/Media` folder) provide limited support for playback of media files via [FFmpeg](https://ffmpeg.org/). Use of FFmpeg requires either the [FFMpeg development packages](https://packages.ubuntu.com/bionic/libavdevice-dev) to be installed, or the [FFmpeg source code](https://ffmpeg.org/download.html) to be downloaded and built. Currently only release 3.x of FFmpeg is supported. Additionally, you will need to set an environment variable named `FFMPEGDir` that points to the location of the FFmpeg libraries. More details on building with FFmpeg support may be found [here]((https://github.com/microsoft/psi/blob/master/Sources/Media/Microsoft.Psi.Media.Linux/Readme.md)).
 
 __Build__:
 

@@ -1,5 +1,100 @@
 For changes in the Github repository since the last release [see here](Changes-Since-Last-Release).
 
+## __2022/12/06: Beta-release, version 0.18.72.1__
+
+### __Overview__
+
+In this release we have continued to evolve the support for writing mixed-reality applications using \psi and included several important updates to Platform for Situated Intelligence Studio and the \psi runtime, as well as other updates and bug fixes across various \psi components.
+
+### __Changes to Mixed Reality__
+
+We have continued to evolve support for writing mixed-reality applications with \psi. This release includes new components for more direct and fine-grained access to hand tracking information via OpenXR APIs and gaze tracking information via WinRT. The update also includes a refactoring of various classes and namespaces under `Microsoft.Psi.MixedReality` for more clarity. A more detailed list of changes is below:
+
+- Added a new WinRT-based source component for capturing eye and head gaze: `GazeSensor` in the `Microsoft.Psi.MixedReality.WinRT` namespace.
+- Added a new OpenXR-based `HandsSensor` component in the `Microsoft.Psi.MixedReality.OpenXR` namespace.
+- The HoloLensCaptureApp now uses the WinRT-based `GazeSensor` and the OpenXR-based `HandsSensor` components.
+- __BREAKING CHANGE__: Refactoring of WinRT/OpenXR/StereoKit/MediaCapture sensors and data types:
+    - Reorganized `Microsoft.Psi.MixedReality` sensor components and datatypes into different namespaces reflecting the underlying technology used:
+        - `Microsoft.Psi.MixedReality.StereoKit`
+        - `Microsoft.Psi.MixedReality.OpenXR`
+        - `Microsoft.Psi.MixedReality.WinRT`
+        - `Microsoft.Psi.MixedReality.ResearchMode`
+        - `Microsoft.Psi.MixedReality.MediaCapture`
+    - The following classes/types from the `Microsoft.Psi.MixedReality` namespace have been moved to a different namespace and/or renamed:
+        - `Hand`, `EyesSensor`, `Handle`, `SpatialSound`, `Microphone` have been moved to the `Microsoft.Psi.MixedReality.StereoKit` namespace.
+        - All StereoKit renderer components have been moved to the `Microsoft.Psi.MixedReality.StereoKit` namespace and renamed from \<_Name_\>StereoKitRenderer to \<_Name_\>Renderer, e.g., `Box3DStereoKitRenderer` -> `Box3DRenderer`.
+        - `DepthCamera`, `Accelerometer`, `Gyroscope`, `Magnetometer`, `VisibleLightCamera` have been moved to `Microsoft.Psi.MixedReality.Research` namespace.
+        - `MediaCaptureMicrophone` has been renamed to `Microphone` and moved under the `Microsoft.Psi.MixedReality.MediaCapture` namespace.
+        - `PhotoVideoCamera` has been moved to the `Microsoft.Psi.MixedReality.MediaCapture` namespace.
+- __BREAKING CHANGE__: `MixedReality.InitializeAsync()` is now `MixedReality.Initialize()` (no longer async). In general, make sure that all UWP apps deployed to the HoloLens use a `void Main()` method, and not `async Task Main()`.
+- Updates to `HandVisualizationObject` to no longer require adapters.
+- Created a batch processing task for projecting 3D hand poses into the 2D image space of available camera views, for visualization in PsiStudio: `ProjectHandsToCamerasTask`.
+- Further expanded the set of format serializers in `HololensCaptureInterop`
+
+### __Changes to PsiStudio and Visualization__
+
+Some of the primary changes to PsiStudio involve additional support for expanding streams (e.g., key expansion for Dictionary streams and script-based expansion for computing derived streams), the ability to save batch task configurations, and a new settings dialog. A number of other improvements and fixes have also been made. A more detailed list of changes is below:
+
+- Added key expansion for Dictionary streams.
+- Added script-derived streams.
+- Batch processing task configuration parameters may now be saved and loaded.
+- Added setting that enables skipping the security warnings upon loading 3rd party code.
+- Added support for editing the settings via a dialog from within PsiStudio.
+- Added setting that enables skipping the security warnings upon loading 3rd party code.
+- Added support for remembering a list of most recently used dataset filenames.
+- Added visualizer for dictionary of point clouds.
+- Removed `AnimatedModel3DVisualizationObject` and replaced with a new `PosedModelFromFileVisualizationObject`. This new visualizer works over streams of `CoordinateSystem` poses, and will render a 3D model at the given pose according to a property for configuring which model file to load from disk (.obj, .stl, .3ds, .lwo, .objz, .off, and .ply files are supported).
+- Added keyboard shortcuts for Zoom to Selection (Ctrl+S) and Zoom to Session (Ctrl+A)
+- Added support for removing a specified partition from all sessions.
+- Added support for copying the cursor time as ticks to clipboard.
+- Added more copy-to-clipboard commands for partitions, sessions and streams in the dataset tree view.
+- Changed the settings file to save AdditionalAssemblies as a collection instead of a string.
+- Added support for type mappings in PsiStudio settings, which allows for loading streams of an unknown type under a known type. This feature is particularly useful when datatype names have changed, as PsiStudio needs to know this information when loading the store.
+- Fixed a bug in expanding members for types that contain members that are nullable.
+- Fixed an issue with refresh in pipeline diagnostics visualization.
+- Additional fixes and cleanup in the computation of various source stream and subsumed stream properties on the stream tree nodes.
+- Refactored the `StreamTreeNode` infrastructure to support more general derived streams. Stream bindings (which are persisted in layouts) can now reflect a binding to a derived stream. The `StreamBinding` stores both a derived stream adapter and a visualizer stream adapter and these two adapters are chained together (via the `ChainedStreamAdapter` class) to effect the binding to the stream.
+- Refactored the construction of context menus for visualizers in PsiStudio by moving it from the views to the visualization objects. This puts it more in line with an MVVM approach and unifies the previous separate approaches we had for 3D and 2D visualizers.
+- Moved (and refactored) some of the helper operators for accessing collections of time interval annotation from the annotation visualizer into Microsoft.Psi.Data\Annotations and Helpers.
+
+### __Changes to Imaging__
+- The `ImagePool` class now allocates different subpools based on binning the allocation size, leading to improved performance.
+
+### __Changes to Calibration__
+- BREAKING CHANGE: `CalibrationExtensions.IntersectLineWithDepthMesh()` is now `CalibrationExtensions.ComputeRayIntersection()`. The functionality is effectively the same, (intersecting a ray, rather than a line, with a depth mesh), but is more robust for different kinds of depth images.
+- `CameraIntrinsics.GetPixelPosition()` now returns null if the 3d point passed in is behind the camera.
+
+### __Changes to Spatial.Euclidean__
+- Added Volume property on `Bounds3D` and `Box3D`.
+- Added support for exporting point clouds in PLY format from the `DepthImageCameraViewAsPointCloudVisualizationObject`.
+
+### __Changes to Runtime__
+- Addressed concurrency issue in `PsiStoreWriter` that occured when multiple `Write()` commands would be generated while the pipeline is running, from `Parallel()` operators in the pipeline.
+- Addressed concurrency issue occurring when estimating pipeline progress when new receivers are dynamically added to a component while the pipeline is running.
+- Enabled the use of `AdjacentValueInterpolator{T}` inside Fuse/Join operators.
+- The `ThrottleWhenFull` boolean property (and corresponding construction parameter) of `DeliveryPolicy` has been changed to an `int?` property named `ThrottleQueueSize`. This allows more flexibility to specify the queue size threshold at which throttling occurs.
+- The behavior of delivery policies with throttling has changed. Previously, these policies would cause incoming messages to be dropped at the receiver if the upstream source attempts to post messages while throttled. These messages are no longer dropped but instead will be queued at the receiver.
+- __BREAKING CHANGE__: The `autoClone` flag has been removed from the `Pipeline.CreateReceiver` methods. Receivers will always receive a cloned message which guarantees that any changes made to the message contents in the receiver are isolated from the sender's copy of the message. Cloned messages will be automatically recycled when the receiver method returns. If the message contents need to be retained beyond the lifetime of the receiver method, an explicit copy should be made using the `DeepClone` extension method.
+- Added support for caching in `TypeResolutionHelper` class for performance improvements.
+- Added support for type name synonyms with `KnownSerializers.RegisterDynamicTypeSchemaNameSynonym(...)`. These are used when parsing type schema information to `PsiStore.OpenDynamicStream(...)`.
+- Added new `BackCompatClassSerializer` and `BackCompatStructSerializer` classes to simplify writing a custom serializer that needs to maintain backward compatibility with previous versions of a data type serialized with the auto-generated default serializer. For an example, see the `AngularVelocity3D` class in Microsoft.Psi.Spatial.Euclidean.
+
+### __Changes to Media__
+- Fixed optional FFmpeg support on Linux and removed obsolete `Microsoft.Psi.Media.Native.x64` project.
+- Modified the Windows `Mpeg4Writer` component to buffer and write audio and video in a coordinated way.
+
+### __Changes to ONNX__
+- Fixed an issue re: disposing the underlying resources in various model runner components.
+- __BREAKING CHANGE__: `MaskRCNNModelRunner` now internally resizes input images to match the configured size and resizes output `MaskRCNNDetection` results to match the original input image size.
+- `MaskRCNNModelConfiguration` now includes a `ConfidenceThreshold` used in filtering results.
+- Created templated version of the `OnnxModelRunner` class, enabling users to provide input and output adapters via the constructor.
+
+### __Annotations__
+- Added support for setting annotation boundaries to selection boundaries via context-menu.
+- Improved performance for multi-track annotation visualizer.
+- Multi-track annotation visualizer support now showing different subsets of tracks via the `Show Tracks` property. Users can select whether to show all tracks, only tracks with events in view, or manually specify (via the `Show Tracks Selection` property) which tracks are to be shown.
+
+
 ## __2022/04/20: Beta-release, version 0.17.52.1__
 
 ### __Overview__:
