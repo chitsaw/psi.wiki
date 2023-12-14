@@ -170,7 +170,7 @@ This operator is simply implemented based on a `Select` that picks up the origin
 
 ## `Latency`
 
-The `Latency()` operator computes the latency on a given stream. The messages on the output stream are of type `TimeSpan` and correspond to the difference between the time the message was created (captured by the `Time` member of the message envelope) and the originating time of the message. 
+The `Latency()` operator computes the latency on a given stream. The messages on the output stream are of type `TimeSpan` and correspond to the difference between the time the message was created (captured by the `CreationTime` member of the message envelope) and the originating time of the message. 
 
 ## `Delay`
 

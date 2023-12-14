@@ -48,7 +48,7 @@ using (var p = Pipeline.Create())
     source.PipeTo(intensiveComponent.In);
 
     // output the results of the intensive component
-    intensiveComponent.Do((m, e) => Console.WriteLine($"{m} @ {(e.Time - e.OriginatingTime).TotalSeconds:0.00} seconds latency"));
+    intensiveComponent.Do((m, e) => Console.WriteLine($"{m} @ {(e.CreationTime - e.OriginatingTime).TotalSeconds:0.00} seconds latency"));
 
     // run the pipeline
     p.Run();
