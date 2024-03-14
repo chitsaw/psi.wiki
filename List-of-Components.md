@@ -41,22 +41,21 @@ The table below contains the list of \psi components that are available in the c
 | <h3>Audio processing</h3> | | | |
 | __AudioResampler__ <br> Microsoft.Psi.Audio | Component that resamples an audio stream into a different format | AnyCPU | No |
 | __AcousticFeaturesExtractor__ <br> Microsoft.Psi.Audio | Component that extracts acoustic features (e.g. LogEnergy, ZeroCrossing, FFT) from an audio stream | AnyCPU | Yes |
+| __Reframe__ <br> Microsoft.Psi.Audio | Component that reframes a stream of audio buffers to fixed size chunks | AnyCPU | Yes |
 | <h3>Speech processing</h3> | | | |
 | __SystemVoiceActivityDetector__ <br> Microsoft.Psi.Speech | Component that performs voice activity detection by using the desktop speech recognition engine from `System.Speech__ | AnyCPU | No | 
 | __SimpleVoiceActivityDetector__ <br> Microsoft.Psi.Speech | Component that performs voice activity detection via a simple heuristic using the energy in the audio stream | AnyCPU | Yes |
 | __SystemSpeechRecognizer__ <br> Microsoft.Psi.Speech | Component that performs speech recognition using the desktop speech recognition engine from `System.Speech`. | AnyCPU | No | 
 | __SystemSpeechIntentDetector__ <br> Microsoft.Psi.Speech | Component that performs grammar-based intent detection using the desktop speech recognition engine from `System.Speech`. | AnyCPU | No |
-| __MicrosoftSpeechRecognizer__ <br> Microsoft.Psi.MicrosoftSpeech | <div style="color:red;font-weight:bold">[DEPRECATED]</div> Component that performs speech recognition using the Microsoft Speech Platform SDK. | AnyCPU | No |
-| __MicrosoftSpeechIntentDetector__ <br> Microsoft.Psi.MicrosoftSpeech | <div style="color:red;font-weight:bold">[DEPRECATED]</div> Component that performs grammar-based intent detection using the speech recognition engine from the Microsoft Speech Platform SDK. | AnyCPU | No |
 | __AzureSpeechRecognizer__ <br> Microsoft.Psi.CognitiveServices.Speech | Component that performs speech recognition using the [Microsoft Cognitive Services Speech to Text Service](https://azure.microsoft.com/en-us/services/cognitive-services/speech/). | AnyCPU | Yes |
 | __LUISIntentDetector__ <br> Microsoft.Psi.CognitiveServices.Language | Component that performs intent detection and entity extraction using the [Microsoft Cognitive Services LUIS API](https://www.luis.ai/). | AnyCPU | Yes |
 | __PersonalityChat__ <br> Microsoft.Psi.CognitiveServices.Language | Component that generates dialogue responses to textual inputs using the [Microsoft Cognitive Services Personality Chat API](https://labs.cognitive.microsoft.com/en-us/project-personality-chat). | AnyCPU | Yes |
-| __BingSpeechRecognizer__ <br> Microsoft.Psi.CognitiveServices.Speech | <div style="color:red;font-weight:bold">[DEPRECATED]</div> Component that performs speech recognition using the [Microsoft Cognitive Services Bing Speech API](https://docs.microsoft.com/en-us/azure/cognitive-services/Speech). | AnyCPU | Yes |
 | <h3>Calibration</h3>| | | |
 | __ProjectTo3D__ <br> Microsoft.Psi.Calibration | Component that projects 2D color-space points into 3D camera-space points in the depth camera's coordinate system. | AnyCPU | Yes |
 | <h3>Output</h3> | | | |
 | __AudioPlayer__ <br> Microsoft.Psi.Audio | Component that plays back an audio stream to an output device such as the speakers. | AnyCPU | Yes |
 | __SystemSpeechSynthesizer__ <br> Microsoft.Psi.Speech | Component that performs speech synthesis via the desktop speech synthesis engine from `System.Speech`. | AnyCPU | No |
+| __SpeechSynthesizer__ <br> Microsoft.Psi.CognitiveServices.Speech | Component that synthesizes speech from text strings into audio buffers. | AnyCPU | Yes |
 | <h3>Remoting</h3>| | | |
 | __RemoteExporter__ <br> Microsoft.Psi.Remoting | Component that acts as an exporter for remoting streams over a network transport. | AnyCPU | Yes |
 | __RemoteImporter__ <br> Microsoft.Psi.Remoting | Component that acts as an importer for remoting streams over a network transport. | AnyCPU | Yes |
@@ -93,6 +92,7 @@ The table below contains the list of \psi components that are available in the c
 | __EncodedImageRectangle3DRenderer__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that renders an encoded image placed on a `Rectangle3D` using StereoKit. | AnyCPU | No |
 | __TextRenderer__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that renders text on a billboard using StereoKit. | AnyCPU | No |
 | __HandsRenderer__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that controls how StereoKit renders the user's hands. | AnyCPU | No |
+| __OpenXRHandRenderer__ <br> Microsoft.Psi.MixedReality.StereoKit | Component that controls how StereoKit renders the user's hands. | AnyCPU | No |
 
 <a name="ThirdParty"></a>
 

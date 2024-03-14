@@ -32,6 +32,7 @@
 * [Bridging to Other Ecosystems](Bridging-to-Other-Ecosystems)
     * [Bridging to ROS](ROS-Integration)
     * [Bridging to Python](Python-Interop-Walkthrough)
+    * [\psi Store Format](Psi-Store-Format)
 * [Debugging and Diagnostics](Debugging-and-Diagnostics)
     * [Pipeline Diagnostics](Diagnostics)
     * [Performance Counters](PerformanceCounters)
@@ -53,6 +54,13 @@
 * [[ONNX Overview]]
 * [[Finite State Machine Toolkit]]
 * [[Mixed Reality Overview]]
+
+[**SIGMA**](https://github.com/microsoft/psi/tree/master/Applications/Sigma/Readme.md)
+* [How to Build/Configure](Sigma-How-to-Build)
+* [How to Define Tasks](Sigma-How-to-Define-Tasks)
+* [How to Place Holograms](Sigma-How-to-Place-Holograms)
+* [Data Types Collected](Sigma-Data-Streams)
+* [System Transparency Note](Sigma-Transparency-Note)
 
 [**API Reference**](https://microsoft.github.io/psi/api/Microsoft.Psi.html)
 

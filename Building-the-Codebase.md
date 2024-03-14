@@ -2,7 +2,7 @@ To build, first you will need to clone the Platform for Situated Intelligence [g
 
 ## On Windows
 
-Visual Studio (2022 or 2019) is required to build the `Psi.sln` solution on Windows.
+Visual Studio 2022 Version 17.8 or later is required to build the `Psi.sln` solution on Windows.
 
 __Setup Visual Studio 2022__:
 
@@ -12,34 +12,16 @@ Install [Visual Studio 2022](https://www.visualstudio.com/vs/). The Community Ed
   * __.NET desktop development__
   * __Desktop development with C++__
   * __Universal Windows Platform development__
+  * __Python development__
 
 * Individual Components:
-  * __.NET Core 3.1 Runtime (LTS)__
-  * __MSVC v142 - VS 2019 C++ x64/x86 build tools (v14. 29-16.11)__
-  * __MSVC v142 - VS 2019 C++ x64/x86 Spectre-mitigated libs (v14. 29-16.11)__
-  * __C++ v14.29 (16.11) ATL for v142 build tools with Spectre Mitigations (x86 & x64)__
-  * __Windows 10 SDK (10.0.18362.0)__
+  * __MSVC v143 - VS 2022 C++ x64/x86 Spectre-mitigated libs (Latest)__
+  * __C++ ATL for latest v143 build tools with Spectre Mitigations (x86 & x64)__
 
 * Installation details (right-hand panel):
   * __Universal Windows Platform development__ (expand Optional tab):
     *  __C++ (v143) Universal Windows Platform tools__
 
-
-__Setup Visual Studio 2019__:
-
-Install [Visual Studio 2019](https://www.visualstudio.com/vs/). The Community Edition of Visual Studio is sufficient. Make sure the following features are installed (you can check these features by running the Visual Studio Installer again and looking at both the Workloads and Individual components tabs):
-
-* Workloads:
-  * __.NET desktop development__
-  * __.NET Core cross-platform development__
-  * __Desktop development with C++__
-  * __Universal Windows Platform (UWP) development__
-* Individual Components:
-  * __MSVC v142 - VS 2019 C++ x64/x86 Spectre-mitigated libs (v14.xx, latest version)__
-  * __MSVC v142 - VS 2019 C++ ARM64 build tools (v14.27)__
-  * __C++ ATL for latest v142 build tools with Spectre Mitigations (x86 & x64)__
-  * __C++ Universal Windows Platform support for v142 build tools (ARM64)__
-  * __Windows 10 SDK (10.0.18362.0)__
 
 __Optional prerequisites__:
 
@@ -62,7 +44,7 @@ Under Linux, we recommend using [Visual Studio Code](https://code.visualstudio.c
 
 __Prerequisites__:
 
-You will need .NET 5 on Linux. You can find the [installation instructions here](https://docs.microsoft.com/en-us/dotnet/core/linux-prerequisites). Be sure to install version 5.0, as some of the Psi packages require this in order to build. To check your installation, run `dotnet --info` in your terminal. You should see lists of information such as Runtime Environment and SDK Versions.
+You will need .NET 8 on Linux. You can find the [installation instructions here](https://docs.microsoft.com/en-us/dotnet/core/linux-prerequisites). To check your installation, run `dotnet --info` in your terminal. You should see lists of information such as Runtime Environment and .NET SDK Versions.
 
 Although \psi is built on .NET Standard, IL assembly still depends on _Mono's_ `ilasm` tool. [Install at least `mono-devel`](https://www.mono-project.com/download/stable/#download-lin). It is important to install (or reinstall) Mono _after_ the .NET SDK. If you see an error such as `IL/MemoryAccess.il (16, 0): error : irrecoverable synatx error` it is likely due to an incompatible `ilasm` installation (try reinstalling Mono).
 

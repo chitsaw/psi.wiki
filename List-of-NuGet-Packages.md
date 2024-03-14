@@ -22,6 +22,7 @@ The table below contains the list of Platform for Situated Intelligence NuGet pa
 | Microsoft.Psi.Kinect.Windows | Provides APIs and components for using Microsoft Kinect sensor. | - | Yes | AnyCPU |
 | Microsoft.Psi.Kinect.Face.Windows.x64 | Provides APIs and components for using Microsoft Kinect Face APIs. | - | Yes | x64 |
 | Microsoft.Psi.Language    | Provides data structures for natural language processing. | Yes | Yes | AnyCPU |
+| Microsoft.Psi.Media    | Provides data structures and APIs for audio-visual media processing. | Yes | Yes | AnyCPU |
 | Microsoft.Psi.Media.Linux    | Provides Linux-specific APIs and components for audio-visual capture. | Yes | - | AnyCPU |
 | Microsoft.Psi.Media.Windows.x64    | Provides Windows-specific APIs and components for audio-visual capture and processing. | - | Yes | x64 |
 | Microsoft.Psi.MixedReality    | Provides data structures and components for processing inputs and rendering in mixed-reality using StereoKit. | - | Yes | AnyCPU |

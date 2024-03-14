@@ -1,5 +1,194 @@
 For changes in the Github repository since the last release [see here](Changes-Since-Last-Release).
 
+## __2024/03/14: Beta-release, version 0.19.100.1__
+
+### __Overview__:
+
+In this release we have continued to evolve the support for writing mixed-reality applications using \psi and made further refinements and updates to Platform for Situated Intelligence Studio, the \psi runtime, batch processing infrastructure, as well as other updates and bug fixes across various \psi components.
+
+In addition, we have released _SIGMA_, standing for **S**ituated **I**nteractive **G**uidance **M**anagement and **A**ssistance, as a testbed application build on \psi that enables research at the intersection of mixed reality and AI. SIGMA is a [mixed reality system](https://github.com/microsoft/psi/wiki/Mixed-Reality-Overview) that leverages the HoloLens 2 device, LLMs, and vision models to guide people through procedural tasks step-by-step. The system is intended to support further research at the intersection of AI and mixed reality. To learn more about SIGMA, please see the corresponding ReadMe.md file. More information about the system is available in this [arxiv paper](add link) and the corresponding extended abstract published at IEEE VR.
+
+### __Changes to Mixed Reality__
+
+Several improvements and extensions have been made to the set of existing mixed reality components:
+
+* The `PhotoVideoCamera` component can now be configured to turn off continuous auto-focus. Additionally, the camera can be configured in triggered mode (via `VideoStreamUsesTriggeredOutputs` and `PreviewStreamUsesTriggeredOutputs` in corresponding configuration). When in triggered mode, the camera will output messages on a cadence specified via the 'TriggeredOutputFrequency' configuration parameter and aligned (in a nearest-message sense) with the first input received on the `TriggerInput` receiver.
+
+* Added the option in `PhotoVideoCamera` to output either NV-12 encoded images or BGRA images (thanks @austinbhale).
+
+* When exporting HoloLens data, camera intrinsics are now exported for every frame, since they may periodically change due to continuous auto-focus.
+
+* The `Microphone` component now supports configurable `MediaCategory` and `AudioProcessing` modes. Note that if not specified, the `MediaCategory` defaults to `MediaCategory.Speech` whereas previously it defaulted to `MediaCategory.Other`.
+
+* The `WinRT.GazeSensor` component now outputs a stream of tuples of eye gaze and head pose.
+
+* The `SpatialSound` component now has an output stream representing the audio buffers that were played through the speakers, with originating times corresponding to actual playback time.
+
+* The `Handle.cs` renderer component uses the backend OpenXR time when posting its pose.A few new components have also been added:
+
+* Added a generic `ModelRenderer` component for rendering any StereoKit `Model`.
+
+* Added a new StereoKit rendering component, `OpenXRHandRenderer`, which renders OpenXR `Hand` objects from any input data stream.
+
+Several other infrastructural updates include:
+
+* The approach for setting and handling world transforms and spatial anchors has been refactored and improved. Local as well as persistent Azure Spatial anchors are supported via the `LocalSpatialAnchorProvider` (previously named `SpatialAnchorHelper` - thanks @austinbhale for past contributions to this) and `AzureSpatialAnchorProvider` classes respectively. Both providers can be used to set the world coordinate system via the `MixedReality.SetWorldCoordinateSystem` method.
+
+* A static method for loading 3D models stored in a HoloLens folder as a StereoKit `Model` is now available.
+
+* Serialization of `AudioBuffer` in `HoloLensCaptureInterop` now includes the entire `WaveFormat` header instead of assuming a fixed format.
+
+* Operators in `HoloLensCaptureExporter` have been moved to `HoloLensCaptureInterop`.
+
+### __Changes to PsiStudio and Visualization__
+
+Several updates have been made to the set of existing visualizers, and new infrastructure has been added to support visualizers that render a temporal segment of stream data. A detailed list of these changes is below:
+
+* Updated 2D and 3D visualization infrastructure with support for stream interval visualizers. This is based on a newly introduced `XYIntervalVisualizationObject` and `XYZIntervalVisualizationObject` types (deriving from StreamIntervalVisualizationObject`) that allows the user to specify which portion of the stream is used to construct the visualization data (currently `All`, `Selection`, `View`, and `CursorEpsilon` are implemented). As an example, the `LabeledPointIntervalVisualizationObject` and `Point3DIntervalAsPointCloudVisualizationObject` allows for visualizing a scatter plot of points from a stream with 2D or 3D point messages. These visualizers provide a basis for trajectory visualizations.
+
+* Added new 2D visualizers for `Line2D` and a corresponding stream interval visualizer.
+
+* Added new 2D visualizer for `Object2DDetectionResults`
+
+* Changed `PseudoColorize` method used by depth image visualizer to not render pixels outside the specified range.
+
+* Expanded the set of diagnostic visualization options for streams to include message dropped and processed percentages, both total and withing the averaging window.
+
+Several other improvements have been made to PsiStudio and the visualization infrastructure:
+
+* Added Help window in PsiStudio (accessible from toolbar button) that displays a list of useful mouse and keyboard shortcuts.
+
+* Separated out the most recently used lists for datasets and stores.
+
+* Added a setting to prompt/auto-save changes made to the current layout.
+
+* Added support for copying time interval annotation boundaries from other visualized annotation streams.
+
+* Added support for deleting partitions from all sessions.
+
+* Added support for navigating to a specified session and time by using a `<session_name>@<time>` syntax in the Go-To-Time dialog box.
+
+* Added several key shortcuts: `Space` shortcut for play/pause, `Shift`+`Left/Right Arrow` shortcut for moving the selection to the next annotation.
+
+* Added menu item for "Open Session Folder in Explorer" on sessions and "Open Partition Folder in Explorer" on partitions.
+
+* Settings file is now in a machine-specific folder, under `Documents\PsiStudio\Settings\{machine_name}`.
+
+* Simplified running of UI actions within a progress window with new static methods in `ProgressWindow`.
+
+* Fixed an issue with the alignment of audio playback in PsiStudio: now PsiStudio correctly plays back the audio based on originating times.
+
+* Fixed audio channel selection in PsiStudio and added a setting to control whether to playback only the selected channel.
+
+### __Changes to Runtime__
+
+Several fixes and improvements have been made to the \psi runtime:
+
+* Added method `OpenStreamOrDefault<T>` for `Importer` and `SessionImporter`. The method opens the specified stream if the stream exists or returns null otherwise.
+
+* Added `DeliveryPolicySpec` enum type to enable specifying pipeline-level delivery policies during batch task processing.
+
+* Added support for optional progress reporting in synchronous `Pipeline.Run()` methods.
+
+* Improved the memory allocation strategy in `BufferWriter`.
+
+* Fixed an issue with the importer initializing `KnownSerializers` based on the evolving set of default serializers. Moving forward, the runtime still allows for constructing a `KnownSerializers` instance that uses an existing set of known serializers as a starting point (by passing them as a second parameter in the constructor)
+
+* Fixed an issue where custom serializers based on `BackCompatSerializer` sometimes failed to deserialize data from stores.
+
+* Fixed an issue where `IndexEntry` metadata was incorrectly interpreted when reading from stores created with different .NET versions.
+
+* Fixed an issue in `InfiniteFileWriter` where the file handle is not disposed when out of disk space (thanks @austinbhale).
+
+* Fixed an issue enumerating stores with names containing whitespace (thanks @austinbhale).
+
+* Fixed an issue in pipeline diagnostics capture for dropped messages that in some cases led to incorrect statistics being displayed.
+
+* Added `Interval<>.Intersection()` method for computing the intersection of a set of intervals.
+
+* `ConfigurationHelper` is now a static class with new static methods `ReadFromFileOrDefault<T>` and `ReadFromStream<T>` to read a configuration from a file or stream, respectively.
+
+* Introduced mechanism for accessing platform resources (such as image encoders/decoders) via the `PlatformResources.Get<>` method in the runtime. Resources have to be registered via`PlatformResources.Register<>()`.
+
+* An optional `maxSpan` parameter was added to the `AdjacentValuesInterpolator` allowing users to control the maximum timespan between adjacent values for which the interpolator will produce a result.
+
+### __Changes to Microsoft.Psi.Data__
+
+Several improvements and extensions have been made to the batch task processing infrastructure:
+
+* The method-based approach to defining batch tasks has been deprecated, and moving forward batch tasks will be defined via the classes derived from `BatchProcessingTask<TBatchProcessingTaskConfiguration>`. The batch task infrastructure was extended with handlers that are called prior to and after running on each session and dataset, and on encountering exceptions or cancellation, to enable initialization and clean-up code. Batch tasks can now be run programmatically on `Dataset` and `Session` objects.
+
+* Added `StreamCollection` class to support a pattern for hierarchical compositing of batch processing tasks.
+
+* Removed the need for declaring the `[ExpandableObject]` attribute on batch task configuration classes
+
+* Batch tasks can now be more easily implemented as part of .NET standard libraries and they can leverage platform specific resources via the `PlatformResources` class methods.
+
+* An overloaded version of the `ToTimeIntervalAnnotation()` stream operator has been added to support conversions from a 3oolean stream into a time interval annotation stream.
+
+* Several methods on `Dataset` and `Session` have been renamed and/or made async.
+
+### __Changes to Imaging__
+
+* Added a method for computing an interpolated pixel in a depth image. This is useful when intersecting a 3D ray with a depth map that might have holes (pixel values of 0).
+
+### __Changes to Spatial.Euclidean__
+
+* Extended `Mesh3D` to include an (optional) overall pose, and added algorithms for determining intersection with `Ray3D` and for determining the closest point on the mesh to a specified `Point3D`
+
+* Static methods for computing triangle planes and testing whether a triangle encloses a point.
+
+* Added a method on `Box3D` for computing a closest point.
+
+* Added operator for interpolating between two `Ray3D`s and determining whether a triangle contains a point.
+
+### __Changes to Media__
+
+* Added a new `Microsoft.Psi.Media` library defining the platform-independent interface `Impeg4Writer`.
+
+### __Changes to Audio__
+
+* Added a constructor that creates an empty `AudioBuffer` with a specified `TimeSpan` and format.
+
+* Added a concatenation (`+`) operator for `AudioBuffer`.
+
+* Added a `SelectChannel` operator for `AudioBuffer`.
+
+### __Changes to CognitiveServices.Speech__
+
+* Added `SpeechSynthesizer` component providing access to Azure text-to-speech services.
+
+* Removed obsolete `BingSpeechRecognizer` component which has been replaced by `AzureSpeechRecognizer`.
+
+* Added an operator for converting a stream of `SpeechSynthesisProgress` messages to temporal annotations.
+
+### __Changes to CognitiveServices.Face__
+
+* Due to deprecation of the method-based approach to defining batch tasks, the method-based `PersonGroupTasks` have been removed.
+
+### __Changes to Interop__
+
+* Added a new `IInteropSerializable` interface, which, together with a new set of operators for reading and writing `IInteropSerializable` types from/to binary writers enables a simpler pattern for interop serialization.
+
+### __Changes to ONNX__
+
+* Added \psi components for running the [Detic](https://github.com/facebookresearch/Detic) and [SEEM](https://github.com/UX-Decoder/Segment-Everything-Everywhere-All-At-Once) models. The components connect over a zero-mq connection to a python server that runs these models. The server functionality is provided at under [Models in the Integrations folder](https://github.com/microsoft/psi/tree/master/Sources/Integrations/Models). For installing / configuring these python servers, see the documentation available in the corresponding readme files for [Detic](https://github.com/microsoft/psi/tree/master/Sources/Integrations/Models/Detic/DeticServer/Readme.md) and [SEEM](https://github.com/microsoft/psi/tree/master/Sources/Integrations/Models/SEEM/SEEMServer/Readme.md)
+
+* The `OnnxModel` base class now takes generic input and output type parameters to support models with input and output data types other than `float`.
+
+### __Miscellaneous Changes__
+
+* Updated code analysis in projects to use .NET analyzers (version 8.0.0).
+
+* Upgraded test projects to target .NET 8 and updated them to use the latest MS Test NuGet packages.
+
+* Upgraded C++ projects to target the latest Windows SDK version (currently 10.0.22621.0)
+
+* Upgraded UWP projects to target Windows SDK version 10.0.22621.0.
+
+* Removed obsolete `MicrosoftSpeech` project and associated components.
+
+
 ## __2022/12/06: Beta-release, version 0.18.72.1__
 
 ### __Overview__
