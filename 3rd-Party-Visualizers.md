@@ -10,7 +10,7 @@ When you've entered all the additional DLLs you wish to load, click the "Save" b
 
 ## Editing PsiStudioSettings.xml Directly
 
-An alternative path for loading external DLLs is to add an `<AdditionalAssemblies>` XML tag inside the main `<PsiStudioSettings>` tag in the PsiStudioSettings.xml file. This settings file is stored in the PsiStudio folder under your user Documents folder. You can specify the assemblies containing visualizers that you would like PsiStudio to load with an `<AdditionalAssemblies>` tag, and an `<Assembly>` tag per assembly. For example:
+An alternative path for loading external DLLs is to add an `<AdditionalAssemblies>` XML tag inside the main `<PsiStudioSettings>` tag in the PsiStudioSettings.xml file. This settings file is stored in the PsiStudio\Settings\\<MachineName\> folder under your user Documents folder. You can specify the assemblies containing visualizers that you would like PsiStudio to load with an `<AdditionalAssemblies>` tag, and an `<Assembly>` tag per assembly. For example:
 
 ```xml
     <AdditionalAssemblies>
