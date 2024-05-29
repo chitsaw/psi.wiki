@@ -119,7 +119,7 @@ you are configuring SIGMA to use LLM queries as outlined in the
 
 | Variable                       | Value                                  |
 | ------------------------------ | -------------------------------------- |
-| CognitiveService.Speech        | \<your Azure Speech service key\>      |
+| CognitiveServices.Speech        | \<your Azure Speech service key\>      |
 | CognitiveServices.SpeechRegion | \<your Azure Speech service region\>   |
 | AzureOpenAI.Key                | \<your Azure OpenAI service key\>      |
 | AzureOpenAI.Endpoint           | \<your Azure OpenAI service endpoint\> |
