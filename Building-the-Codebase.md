@@ -11,7 +11,7 @@ Install [Visual Studio 2022](https://www.visualstudio.com/vs/). The Community Ed
 * Workloads:
   * __.NET desktop development__
   * __Desktop development with C++__
-  * __Universal Windows Platform development__
+  * __WinUI application development__
   * __Python development__
 
 * Individual Components:
@@ -19,8 +19,9 @@ Install [Visual Studio 2022](https://www.visualstudio.com/vs/). The Community Ed
   * __C++ ATL for latest v143 build tools with Spectre Mitigations (x86 & x64)__
 
 * Installation details (right-hand panel):
-  * __Universal Windows Platform development__ (expand Optional tab):
+  * __WinUI application development__ (expand Optional tab):
     *  __C++ (v143) Universal Windows Platform tools__
+    *  __Windows 11 SDK 10.0.22621.0__
 
 
 __Optional prerequisites__:
