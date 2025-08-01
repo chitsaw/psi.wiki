@@ -62,8 +62,6 @@
 * [Data Types Collected](Sigma-Data-Streams)
 * [System Transparency Note](Sigma-Transparency-Note)
 
-[**API Reference**](https://microsoft.github.io/psi/api/Microsoft.Psi.html)
-
 **Community**
 * [[Getting Help]]
 * [[Contributing]]

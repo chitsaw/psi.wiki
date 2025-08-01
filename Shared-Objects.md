@@ -217,9 +217,10 @@ While the `SharedPool<T>` and `KeyedSharedPool<T, TKey>` classes may be used dir
 
 | Shared Pool | Description |
 | :----------- | :---------- |
-| [Microsoft.Psi.SharedArrayPool&lt;T&gt;](https://microsoft.github.io/psi/api/Microsoft.Psi.SharedArrayPool-1.html) | Provides a generic pool of shared arrays of type `T[]`. |
-| [Microsoft.Psi.Imaging.ImagePool](https://microsoft.github.io/psi/api/Microsoft.Psi.Imaging.ImagePool.html) | Provides a pool of shared images of type `Microsoft.Psi.Imaging.Image`. |
-| [Microsoft.Psi.Imaging.EncodedImagePool](https://microsoft.github.io/psi/api/Microsoft.Psi.Imaging.EncodedImagePool.html) | Provides a pool of shared images of type `Microsoft.Psi.Imaging.EncodedImage`. |
+| [Microsoft.Psi.SharedArrayPool&lt;T&gt;](https://github.com/microsoft/psi/blob/master/Sources/Runtime/Microsoft.Psi/Common/SharedArrayPool.cs) | Provides a generic pool of shared arrays of type `T[]`. |
+| [Microsoft.Psi.Imaging.ImagePool](https://github.com/microsoft/psi/blob/master/Sources/Imaging/Microsoft.Psi.Imaging/ImagePool.cs) | Provides a pool of shared images of type `Microsoft.Psi.Imaging.Image`. |
+| [Microsoft.Psi.Imaging.EncodedImagePool](https://github.com/microsoft/psi/blob/master/Sources/Imaging/Microsoft.Psi.Imaging/EncodedImagePool.cs) | Provides a pool of shared images of type `Microsoft.Psi.Imaging.EncodedImage`. |
+| [Microsoft.Psi.Imaging.EncodedDepthImagePool](https://github.com/microsoft/psi/blob/master/Sources/Imaging/Microsoft.Psi.Imaging/EncodedDepthImagePool.cs) | Provides a pool of shared images of type `Microsoft.Psi.Imaging.EncodedDepthImage`. |
 
 ### Summary and Examples
 
